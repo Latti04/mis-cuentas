@@ -73,6 +73,7 @@ h2:first-child{margin-top:4px}
 .bh{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .bh span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .track{height:10px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}
+.cardbar{height:6px}
 .track i{display:block;height:100%;border-radius:99px;background:var(--out)}
 .track.i i{background:var(--in)}
 .pct{color:var(--mute);font-size:13px;font-weight:400}
@@ -248,6 +249,8 @@ nav button.on{color:var(--g2);font-weight:600}
   <div class="kinds" id="aKinds"><button data-k="cash"><span>💵</span>Efectivo</button><button data-k="bank"><span>🏦</span>Banco</button><button data-k="card"><span>💳</span>Tarjeta de crédito</button><button data-k="other"><span>👛</span>Billetera u otra</button></div>
   <div class="fl">Nombre</div>
   <input class="inp" id="aName" placeholder="Ej.: Itaú, Ueno, Billetera" autocomplete="off">
+  <div id="aLimBox"><div class="fl">Límite total de la tarjeta</div>
+  <input class="inp" id="aLim" inputmode="numeric" placeholder="Gs. 0" autocomplete="off"></div>
   <div class="fl" id="aInitL">¿Cuánto tiene hoy?</div>
   <input class="inp" id="aInit" inputmode="numeric" placeholder="Gs. 0" autocomplete="off">
   <p class="note" id="aInitNote">Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.</p>
@@ -274,7 +277,7 @@ nav button.on{color:var(--g2);font-weight:600}
 
 <script>
 {
-const VERSION='1.1';
+const VERSION='1.2';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('es-PY',{maximumFractionDigits:0});
@@ -344,6 +347,10 @@ function movRow(id,m,showDate){
 function accRow(id,a,bal){
  const k=KIND[a.kind]||KIND.other;
  const card=a.kind==='card';
+ if(card&&a.limit){
+  const debt=Math.max(0,-bal),avail=a.limit+bal,used=Math.min(100,debt/a.limit*100);
+  return `<button class="row" data-acc="${esc(id)}" style="flex-wrap:wrap"><span class="ic">${k[1]}</span><span class="rt"><b>${esc(a.name)}</b><small>Debes ${gs(debt)}</small><small>Límite ${gs(a.limit)}</small></span><span class="amt ${avail<0?'o':''}">${gs(avail)}<small>disponible</small></span><span class="track cardbar" style="flex:1 0 100%;margin:4px 0 2px 54px;max-width:calc(100% - 54px)"><i style="width:${used.toFixed(1)}%"></i></span></button>`;
+ }
  const val=card?(bal<0?gs(-bal)+'<small>lo que debes</small>':gs(bal)+'<small>a favor</small>'):gs(bal);
  return `<button class="row" data-acc="${esc(id)}"><span class="ic">${k[1]}</span><span class="rt"><b>${esc(a.name)}</b><small>${k[0]}</small></span><span class="amt ${bal<0?'o':''}">${val}</span></button>`;
 }
@@ -421,7 +428,7 @@ $('q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 $('addAcc').addEventListener('click',()=>openAcc());
 
 function formatInput(e){const n=num(e.target.value);e.target.value=n?nf.format(n):''}
-$('mAmt').addEventListener('input',formatInput);$('aInit').addEventListener('input',formatInput);
+$('mAmt').addEventListener('input',formatInput);$('aInit').addEventListener('input',formatInput);$('aLim').addEventListener('input',formatInput);
 
 /* hojas: abrir y cerrar, con el botón Atrás de Android */
 let openSheet=null;
@@ -494,20 +501,32 @@ function openAcc(id,kind){
  $('aTitle').textContent=a?'Editar cuenta':'Nueva cuenta';
  $('aName').value=a?.name||(kind==='cash'&&!accs().some(([,x])=>x.kind==='cash')?'Efectivo':'');
  $('aInit').value=a?.initial?nf.format(Math.abs(a.initial)):'';
+ $('aLim').value=a?.limit?nf.format(a.limit):'';
+ if(a?.kind==='card'&&a.limit){const av=a.limit+(balances()[id]||0);$('aInit').value=av>0?nf.format(av):''}
  $('aDel').hidden=!a;$('aErr').textContent='';
  drawAcc();showSheet('aSheet');
 }
 function drawAcc(){
  for(const b of $('aKinds').children)b.classList.toggle('on',b.dataset.k===A.kind);
  const card=A.kind==='card';
- $('aInitL').textContent=card?'¿Cuánto debes hoy en la tarjeta?':'¿Cuánto tiene hoy?';
- $('aInitNote').textContent=card?'Escribe lo que debes ahora (0 si está al día). Cada compra suma a la deuda. Para pagar la tarjeta, usa "Pasar dinero" desde tu banco o efectivo a la tarjeta.':A.edit?'Este es el saldo con el que empezó la cuenta en la app. Si lo cambias, se recalcula todo.':'Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.';
+ $('aLimBox').hidden=!card;
+ $('aInitL').textContent=card?'¿Cuánto tienes disponible hoy?':'¿Cuánto tiene hoy?';
+ $('aInitNote').textContent=card?'Los dos montos aparecen en la app de tu banco. Con eso la app calcula lo que debes. Cada compra baja tu disponible, y para pagar la tarjeta usa "Pasar dinero" desde tu banco o efectivo hacia la tarjeta.':A.edit?'Este es el saldo con el que empezó la cuenta en la app. Si lo cambias, se recalcula todo.':'Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.';
 }
 $('aKinds').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k){A.kind=k;if(!$('aName').value&&k==='cash')$('aName').value='Efectivo';drawAcc()}});
 $('aSave').addEventListener('click',()=>{
  const name=$('aName').value.trim();if(!name)return $('aErr').textContent='Ponle un nombre a la cuenta.';
  const old=A.edit?D.accounts[A.edit]:null;
- D.accounts[A.edit||newId()]={name,kind:A.kind,initial:(A.kind==='card'?-1:1)*num($('aInit').value),created:old?.created||Date.now()};
+ const acc={name,kind:A.kind,initial:num($('aInit').value),created:old?.created||Date.now()};
+ if(A.kind==='card'){
+  const lim=num($('aLim').value),av=num($('aInit').value);
+  if(!lim)return $('aErr').textContent='Escribe el límite total de la tarjeta.';
+  if(av>lim)return $('aErr').textContent='El disponible no puede ser mayor que el límite.';
+  acc.limit=lim;
+  const want=av-lim; // saldo de hoy (negativo = deuda)
+  acc.initial=old?(old.initial||0)+(want-(balances()[A.edit]||0)):want;
+ }
+ D.accounts[A.edit||newId()]=acc;
  save();hideSheet();render();toast(old?'Cuenta actualizada.':'Cuenta "'+name+'" agregada.');
 });
 $('aDel').addEventListener('click',()=>{
