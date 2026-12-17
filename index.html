@@ -277,20 +277,19 @@ nav button.on{color:var(--g2);font-weight:600}
    <li><b>Abre Atajos</b> y toca la pestaña <b>Automatización</b>, abajo.</li>
    <li>Toca el <b>+</b> de arriba a la derecha. Se abre una lista larga de opciones.</li>
    <li>Baja hasta la sección <b>Apps</b> y toca <b>Wallet</b> (dice "Al realizar un pago sin contacto con mi tarjeta").</li>
-   <li>Elige tu tarjeta de crédito y marca que se ejecute <b>sin preguntar</b> (puede decir <b>Ejecutar inmediatamente</b>). Toca <b>Siguiente</b>.</li>
-   <li>Si te ofrece atajos sugeridos, elige la opción de crear una <b>automatización nueva en blanco</b>.</li>
-   <li>Toca <b>Agregar acción</b>. En el buscador escribe <b>texto</b> y toca la acción <b>Texto</b>.</li>
-   <li>Toca dentro del cuadro de texto. Arriba del teclado aparece un botón azul <b>Entrada del atajo</b>: tócalo.
-    <div class="mock"><span class="chipv">Entrada del atajo</span></div>
+   <li>Toca <b>Cualquier tarjeta</b> y elige tu tarjeta de crédito. Deja <b>Automatización</b> y <b>Notificar</b> encendidos, y <b>Confirmar antes de ejecutar</b> apagado.</li>
+   <li>Abajo, en <b>Buscar</b>, escribe <b>texto</b> y toca la acción <b>Texto</b>.</li>
+   <li>Toca dentro del cuadro de texto. Arriba del teclado aparece el botón <b>Transacción</b>: tócalo (no uses "Entrada de atajo").
+    <div class="mock"><span class="chipv">Transacción</span></div>
    </li>
-   <li>Ahora toca esa burbuja azul que se agregó. Se abre una lista: elige <b>Importe</b> (puede decir Cantidad).
-    <div class="mock"><span class="chipv">Importe</span></div>
+   <li>Toca esa burbuja azul. Se abre una lista: elige <b>Cantidad</b>.
+    <div class="mock"><span class="chipv">Cantidad</span></div>
    </li>
-   <li>Toca <b>Intro</b> en el teclado para bajar de línea. Repite: toca <b>Entrada del atajo</b>, toca la burbuja nueva y elige <b>Comercio</b>.
-    <div class="mock"><span class="chipv">Importe</span><br><span class="chipv">Comercio</span></div>
+   <li>Toca <b>Intro</b> para bajar de línea. Toca otra vez <b>Transacción</b>, toca la burbuja nueva y elige <b>Comercio</b>.
+    <div class="mock"><span class="chipv">Cantidad</span><br><span class="chipv">Comercio</span></div>
    </li>
-   <li>Toca <b>Agregar acción</b> otra vez (o la barra de búsqueda abajo), escribe <b>copiar</b> y toca <b>Copiar al portapapeles</b>.</li>
-   <li>Toca <b>OK</b> arriba a la derecha. ¡Listo!</li>
+   <li>Abajo, en <b>Buscar</b>, escribe <b>copiar</b> y toca <b>Copiar al portapapeles</b>.</li>
+   <li>Toca la flecha <b>‹</b> de arriba a la izquierda para guardar. ¡Listo!</li>
   </ol>
   <h2>Cómo se usa</h2>
   <p>Paga con el iPhone como siempre. Luego abre Mis cuentas, toca <b>📋 Cargar compra de la tarjeta</b> y, si el iPhone pregunta, toca <b>Pegar</b>. Solo elige la categoría y toca <b>Guardar</b>.</p>
@@ -316,7 +315,7 @@ nav button.on{color:var(--g2);font-weight:600}
 
 <script>
 {
-const VERSION='1.5';
+const VERSION='1.6';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('es-PY',{maximumFractionDigits:0});
