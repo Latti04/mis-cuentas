@@ -121,6 +121,12 @@ nav button.on{color:var(--g2);font-weight:600}
 .err{color:var(--out);font-size:14px;text-align:center;min-height:20px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(84px + var(--sa-b));max-width:480px;margin:0 auto;background:#111816;color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:20;box-shadow:0 6px 20px #0004}
 #toast button{color:#7ee2a8;font-weight:600;min-height:40px;padding:0 6px}
+.help p{margin:0 0 12px}
+.steps{padding-left:0;list-style:none;counter-reset:s;margin:12px 0 0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;margin-bottom:8px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.mock{margin-top:8px;background:var(--bg);border-radius:10px;padding:10px;line-height:2.2}
+.chipv{background:#0a84ff;color:#fff;border-radius:7px;padding:3px 8px;font-size:14px;font-weight:600}
 .kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .kinds button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px}
 .kinds button span{font-size:24px}
@@ -161,6 +167,7 @@ nav button.on{color:var(--g2);font-weight:600}
    <button class="t" data-new="tr">⇄ Pasar dinero entre cuentas</button>
   </div>
   <button class="btn sec" id="walletBtn" style="margin-top:10px" hidden>📋 Cargar compra de la tarjeta</button>
+  <button class="link" data-help="1" id="helpLink" hidden>¿Cómo conecto mi tarjeta del Wallet? →</button>
   <h2>Tus cuentas</h2>
   <div class="list" id="homeAccs"></div>
   <h2>Últimos movimientos</h2>
@@ -197,6 +204,8 @@ nav button.on{color:var(--g2);font-weight:600}
  <h2>Tus cuentas</h2>
  <div class="list" id="accList"></div>
  <button class="btn" id="addAcc" style="margin-top:12px">+ Agregar cuenta</button>
+ <h2>Compras con Apple Pay</h2>
+ <button class="btn sec" data-help="1">📱 Cómo conectar mi tarjeta del Wallet</button>
  <h2>Categorías</h2>
  <button class="btn sec" id="addCat">+ Agregar categoría propia</button>
  <h2>Tus datos</h2>
@@ -260,6 +269,36 @@ nav button.on{color:var(--g2);font-weight:600}
 </div>
 
 <!-- Hoja: categoría -->
+<div class="sheet" id="hSheet" hidden role="dialog" aria-modal="true" aria-labelledby="hTitle">
+ <div class="sh"><button id="hClose">Cerrar</button><b id="hTitle">Conectar el Wallet</b><span style="min-width:80px"></span></div>
+ <div class="sb help">
+  <p>Cuando pagas con el iPhone, el iPhone copia el monto y el comercio. Después abres esta app y tocas <b>Cargar compra de la tarjeta</b>. Se configura <b>una sola vez</b>, en la app <b>Atajos</b> (ícono de cuadraditos de colores).</p>
+  <ol class="steps">
+   <li><b>Abre Atajos</b> y toca la pestaña <b>Automatización</b>, abajo en el centro.</li>
+   <li>Toca el <b>+</b> de arriba a la derecha. Si es tu primera automatización, toca <b>Nueva automatización</b>.</li>
+   <li>Baja en la lista y toca <b>Transacción</b> (el ícono de la billetera).</li>
+   <li>En <b>Cuando toque</b>, deja marcada solo tu tarjeta de crédito. Abajo, elige <b>Ejecutar inmediatamente</b>. Toca <b>Siguiente</b>.</li>
+   <li>Toca <b>Nueva automatización en blanco</b>.</li>
+   <li>Toca <b>Agregar acción</b>. En el buscador escribe <b>texto</b> y toca la acción <b>Texto</b>.</li>
+   <li>Toca dentro del cuadro de texto. Arriba del teclado aparece un botón azul <b>Entrada del atajo</b>: tócalo.
+    <div class="mock"><span class="chipv">Entrada del atajo</span></div>
+   </li>
+   <li>Ahora toca esa burbuja azul que se agregó. Se abre una lista: elige <b>Importe</b> (puede decir Cantidad).
+    <div class="mock"><span class="chipv">Importe</span></div>
+   </li>
+   <li>Toca <b>Intro</b> en el teclado para bajar de línea. Repite: toca <b>Entrada del atajo</b>, toca la burbuja nueva y elige <b>Comercio</b>.
+    <div class="mock"><span class="chipv">Importe</span><br><span class="chipv">Comercio</span></div>
+   </li>
+   <li>Toca <b>Agregar acción</b> otra vez (o la barra de búsqueda abajo), escribe <b>copiar</b> y toca <b>Copiar al portapapeles</b>.</li>
+   <li>Toca <b>OK</b> arriba a la derecha. ¡Listo!</li>
+  </ol>
+  <h2>Cómo se usa</h2>
+  <p>Paga con el iPhone como siempre. Luego abre Mis cuentas, toca <b>📋 Cargar compra de la tarjeta</b> y, si el iPhone pregunta, toca <b>Pegar</b>. Solo elige la categoría y toca <b>Guardar</b>.</p>
+  <p class="note">Solo funciona con pagos hechos con el iPhone o el Apple Watch. Si pagas con la tarjeta de plástico, cárgala a mano con − Gasto.</p>
+  <button class="btn sec" id="hTest" style="margin-top:8px">Probar con una compra de ejemplo</button>
+ </div>
+</div>
+
 <div class="sheet" id="cSheet" hidden role="dialog" aria-modal="true">
  <div class="sh"><button id="cClose">Cancelar</button><b>Nueva categoría</b><span style="min-width:80px"></span></div>
  <div class="sb">
@@ -277,7 +316,7 @@ nav button.on{color:var(--g2);font-weight:600}
 
 <script>
 {
-const VERSION='1.2';
+const VERSION='1.3';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('es-PY',{maximumFractionDigits:0});
@@ -361,7 +400,7 @@ function render(){
  $('total').textContent=gs(tot);
  const hasCard=list.some(([,a])=>a.kind==='card');
  $('totalL').textContent=hasCard?'Tienes en total (ya restando lo que debes en tarjetas)':'Tienes en total';
- $('walletBtn').hidden=!hasCard;
+ $('walletBtn').hidden=!hasCard;$('helpLink').hidden=!hasCard||D.prefs.wFirst;
  const cm=monthTotals(today().slice(0,7));
  $('topMonth').innerHTML=list.length?`<span>Este mes entró <b>${gs(cm.i)}</b></span><span>y salió <b>${gs(cm.o)}</b></span>`:'';
 
@@ -414,6 +453,7 @@ function go(v){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.go)return go(t.dataset.go);
+ if(t.dataset.help){D.prefs.wFirst=1;save();render();return showSheet('hSheet')}
  if(t.dataset.new)return openMov(t.dataset.new);
  if(t.dataset.mov)return openMov(null,t.dataset.mov);
  if(t.dataset.quick)return openAcc(null,t.dataset.quick);
@@ -435,7 +475,7 @@ let openSheet=null;
 function showSheet(id){openSheet=id;$(id).hidden=false;document.body.style.overflow='hidden';history.pushState({sheet:id},'')}
 function hideSheet(fromPop){if(!openSheet)return;$(openSheet).hidden=true;openSheet=null;document.body.style.overflow='';if(!fromPop)history.back()}
 addEventListener('popstate',()=>hideSheet(true));
-for(const [b] of [['mClose'],['aClose'],['cClose']])$(b).addEventListener('click',()=>hideSheet());
+for(const [b] of [['mClose'],['aClose'],['cClose'],['hClose']])$(b).addEventListener('click',()=>hideSheet());
 
 /* ---------- hoja de movimiento ---------- */
 const M={type:'out',cat:'',acc:'',to:'',date:'',edit:null};
@@ -618,6 +658,20 @@ function readWallet(text){
  if(!amt&&!w)return null;
  return {amount:parseAmt(amt),desc:desc.trim(),accName:acc.trim()};
 }
+// Texto libre copiado por el atajo, por ejemplo "Gs. 150.000" y "Superseis" en dos líneas
+function readPlain(text){
+ const lines=String(text||'').split(/[\n\r|]+/).map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return null;
+ const money=/(gs\.?|pyg|₲|\$)\s*\d|\d\s*(gs|pyg|₲)\b/i;
+ let i=lines.findIndex(l=>money.test(l));
+ if(i<0)i=lines.findIndex(l=>/^[^a-z]*\d[\d.,\s]*[^a-z]*$/i.test(l));
+ if(i<0)i=lines.findIndex(l=>/\d/.test(l));
+ if(i<0)return null;
+ const m=lines[i].match(/(?:gs\.?|pyg|₲|\$)?\s*\d[\d.,]*(?:\s*(?:gs|pyg|₲))?/i);
+ const amount=parseAmt(m[0]);if(!amount)return null;
+ const rest=[lines[i].replace(m[0],'').trim(),...lines.filter((_,k)=>k!==i)].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+ return {amount,desc:rest,accName:''};
+}
 function openWallet(w){
  const list=accs();
  const byName=w.accName&&list.find(([,a])=>a.name.toLowerCase()===w.accName.toLowerCase());
@@ -633,10 +687,14 @@ function openWallet(w){
   else setTimeout(()=>toast('La compra llegó, pero aquí no ves tus cuentas. Abre Mis cuentas desde el ícono de tu pantalla de inicio y toca "Cargar compra de la tarjeta".'),300);
  }
 }
+$('hTest').addEventListener('click',()=>{
+ hideSheet();
+ setTimeout(()=>{const w=readPlain('Gs. 25.000\nEjemplo Superseis');if(accs().length)openWallet(w);toast('Así se verá una compra del Wallet. Puedes tocar Cancelar.')},350);
+});
 $('walletBtn').addEventListener('click',async()=>{
  let t='';
  try{t=await navigator.clipboard.readText()}catch(e){return toast('No pude leer lo copiado. Permite "Pegar" cuando el iPhone lo pregunte.')}
- const w=readWallet(t.trim());
+ const w=readWallet(t.trim())||readPlain(t);
  if(!w)return toast('No hay ninguna compra copiada. Se copia sola cuando pagas con la tarjeta del Wallet.');
  openWallet(w);
 });

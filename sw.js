@@ -1,4 +1,4 @@
-const CACHE = 'miscuentas-v3';
+const CACHE = 'miscuentas-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
