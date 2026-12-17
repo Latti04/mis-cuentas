@@ -316,7 +316,7 @@ nav button.on{color:var(--g2);font-weight:600}
 
 <script>
 {
-const VERSION='1.3';
+const VERSION='1.4';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('es-PY',{maximumFractionDigits:0});
@@ -639,7 +639,20 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst
 $('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true});
 $('installX').addEventListener('click',()=>{D.prefs.hideInstall=1;save();$('install').hidden=true});
 addEventListener('appinstalled',()=>$('install').hidden=true);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Actualizaciones: busca versión nueva al abrir o volver a la app, y recarga sola (los datos no se tocan)
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ const had=!!navigator.serviceWorker.controller;let reloading=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  const check=()=>reg.update().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  setInterval(check,30*60*1000);
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!had||reloading)return;reloading=true;
+  const go=()=>location.reload();
+  if(openSheet){toast('Hay una versión nueva. Se aplicará al cerrar esta pantalla.');const t=setInterval(()=>{if(!openSheet){clearInterval(t);go()}},1000)}else go();
+ });
+}
 
 /* ---------- compras de la tarjeta (Atajos del iPhone) ---------- */
 // Monto como lo da Apple: "Gs. 150.000", "PYG 150,000", "₲150.000", "150.000,00"
