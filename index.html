@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mis cuentas</title>
-<meta name="description" content="Registra tus ingresos y gastos en guaraníes, por cuenta bancaria y efectivo. Funciona sin internet.">
-<meta name="theme-color" content="#eef2f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08100d" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Registra tus ingresos y gastos en guaraníes y dólares, por cuenta bancaria, tarjeta y efectivo. Funciona sin internet.">
+<meta name="theme-color" id="themeColor" content="#eef2f0">
 <meta name="color-scheme" content="light dark">
+<script>
+// Tema elegido (Claro, Oscuro o Sistema) antes de dibujar nada: así no parpadea.
+(function(){var t='system';try{t=localStorage.getItem('miscuentas.tema')||'system'}catch(e){}
+var d=t==='dark'||(t!=='light'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';
+var m=document.getElementById('themeColor');if(m)m.setAttribute('content',d?'#08100d':'#eef2f0')})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -29,7 +35,7 @@
  --sa-b:env(safe-area-inset-bottom);--sa-t:env(safe-area-inset-top);
  --b1:rgba(76,201,140,.30);--b2:rgba(80,150,255,.22);--b3:rgba(255,170,120,.22);
 }
-@media(prefers-color-scheme:dark){:root{
+:root[data-theme=dark]{
  --bg:#08100d;--ink:#f1f6f3;--mute:#a5b3ad;
  --in:#52d48e;--out:#ff7b6f;--acc:#5ee19a;--acc-ink:#062014;
  --glass:rgba(34,42,39,.52);--glass-hi:rgba(44,53,50,.74);--glass-lo:rgba(30,38,35,.36);
@@ -39,7 +45,7 @@
  --soft:rgba(94,225,154,.12);--o-soft:rgba(255,123,111,.14);--i-soft:rgba(82,212,142,.14);
  --track:rgba(255,255,255,.10);
  --b1:rgba(40,170,110,.30);--b2:rgba(50,90,200,.26);--b3:rgba(170,80,60,.18);
-}}
+}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -57,7 +63,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .glass,.card,.list,.mnav,.qa button,.hint,.btn.sec{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);box-shadow:var(--shadow),var(--shine)}
 /* controles pequeños: vidrio sin desenfoque (más fluido en iPhone) */
 .search,.chip,.inp,.types,.cg button,.kinds button{background:var(--glass-hi);border:1px solid var(--stroke)}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.9);--glass-hi:#fff}@media(prefers-color-scheme:dark){:root{--glass:rgba(30,37,34,.94);--glass-hi:#262e2b}}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.9);--glass-hi:#fff}:root[data-theme=dark]{--glass:rgba(30,37,34,.94);--glass-hi:#262e2b}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--glass-hi)}}
 .wrap{max-width:640px;margin:0 auto}
 .top{padding:calc(12px + var(--sa-t)) 18px 4px}
@@ -142,7 +148,7 @@ h2:first-child{margin-top:4px}
 /* barra inferior flotante */
 .dock{position:fixed;left:0;right:0;bottom:calc(10px + var(--sa-b));z-index:5;display:flex;justify-content:center;gap:10px;padding:0 14px;pointer-events:none}
 .dock>*{pointer-events:auto}
-nav{display:grid;grid-template-columns:repeat(4,1fr);flex:1;max-width:420px;height:64px;border-radius:99px;padding:5px;background:var(--glass-hi);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--stroke);box-shadow:0 14px 34px rgba(0,0,0,.16),var(--shine)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);flex:1;max-width:420px;height:64px;border-radius:99px;padding:5px;background:var(--glass-hi);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--stroke);box-shadow:0 14px 34px rgba(0,0,0,.16),var(--shine)}
 nav button{border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:500;color:var(--mute);transition:background .2s,color .2s}
 nav button svg{width:23px;height:23px}
 nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
@@ -166,7 +172,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 .types button.on[data-t=out]{background:var(--out);color:#fff}
 .types button.on[data-t=in]{background:var(--in);color:#fff}
 .types button.on[data-t=tr]{background:var(--acc);color:var(--acc-ink)}
-@media(prefers-color-scheme:dark){.types button.on[data-t=out],.types button.on[data-t=in]{color:#140806}}
+[data-theme=dark] .types button.on[data-t=out],[data-theme=dark] .types button.on[data-t=in]{color:#140806}
 .amtbox{text-align:center;margin:4px 0 8px}
 .amtbox label{font-size:14px;color:var(--mute)}
 .amtin{display:flex;align-items:baseline;justify-content:center;gap:8px}
@@ -191,6 +197,49 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 .kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .kinds button{border-radius:18px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;box-shadow:var(--shine)}
 .kinds button span{font-size:24px}
+/* 3.0 */
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 4px 6px}
+.h2row h2{margin:0}
+.h2row .acts{display:flex;gap:4px}
+.h2row .link{min-height:40px;padding:6px 8px;font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:99px;padding:4px;gap:4px;margin-bottom:12px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--shine)}
+.seg button{min-height:40px;border-radius:99px;font-weight:600;color:var(--mute);font-size:15px;padding:0 6px}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.seg button:disabled{opacity:.45}
+.fsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:0 0 4px}
+.fsel select{appearance:none;-webkit-appearance:none;min-height:40px;border-radius:99px;padding:0 26px 0 12px;font-size:15px;background:var(--glass-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23889' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--stroke);box-shadow:var(--shine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsel select.on{border:2px solid var(--acc);background-color:var(--soft);font-weight:600}
+.fnote{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px 6px 0;min-height:4px}
+.fnote .link{min-height:36px;padding:4px;font-size:14px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:6px;background:var(--track);color:var(--mute);margin-left:6px;vertical-align:2px}
+.split{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.split span{padding:4px 10px;border-radius:99px;background:var(--track)}
+.split b{font-weight:600;font-variant-numeric:tabular-nums}
+.rate{font-size:12px;color:var(--mute);margin:-2px 2px 8px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatches button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.swatches button.on{border-color:var(--ink)}
+.icons .chip{font-size:22px;min-width:48px}
+.icons .chip.on{background:var(--soft);color:inherit;border:2px solid var(--acc)}
+.xbox{border-radius:18px;padding:12px 14px;margin-top:14px}
+.xin{display:flex;align-items:center;gap:8px}
+.xin span{font-size:20px;font-weight:600;color:var(--mute);min-width:28px}
+.xin .inp{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.ratebox{display:flex;align-items:center;gap:8px}
+.ratebox span{white-space:nowrap;color:var(--mute)}
+.ratebox .inp{max-width:160px;text-align:right;font-weight:600}
+.edit-on .row .amt::after{content:" ✎";color:var(--acc)}
+/* aviso de confirmación propio (nunca confirm ni alert) */
+.modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.38);animation:fade .18s ease}
+.mbox{width:100%;max-width:380px;border-radius:26px;padding:20px 18px 14px;background:var(--glass-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);box-shadow:0 20px 50px rgba(0,0,0,.35),var(--shine);text-align:center}
+.mbox b{display:block;font-size:18px;margin-bottom:6px}
+.mbox p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.mact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mact .btn{min-height:48px;font-size:16px}
+.btn.red{background:var(--out);color:#fff;box-shadow:0 8px 22px rgba(194,42,31,.28)}
+[data-theme=dark] .btn.red{color:#140806}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.modal{animation:none}}
 </style>
 </head>
 <body>
@@ -200,7 +249,8 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <h1 id="vTitle">Mis cuentas</h1>
  <div class="hero glass" id="hero">
   <div class="lbl" id="totalL">Tienes en total</div>
-  <div class="big" id="total">Gs. 0</div>
+  <div class="big" id="total">0 Gs</div>
+  <div class="split" id="heroSplit" hidden></div>
   <div class="month" id="topMonth"></div>
  </div>
 </div></header>
@@ -221,10 +271,11 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <div id="welcome" hidden>
   <div class="card">
    <h2 style="margin-top:0">¡Bienvenido! 👋</h2>
-   <p>Para empezar, agrega dónde tienes tu dinero. Puedes agregar más después.</p>
+   <p>Para empezar, agrega dónde tienes tu dinero. Puedes agregar más después, en guaraníes o en dólares.</p>
    <div class="stack">
     <button class="btn" data-quick="cash">💵 Agregar efectivo</button>
     <button class="btn sec" data-quick="bank">🏦 Agregar una cuenta bancaria</button>
+    <button class="btn sec" data-quick="card">💳 Agregar una tarjeta</button>
    </div>
   </div>
  </div>
@@ -235,7 +286,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
    <button class="t" data-new="tr">⇄ Pasar dinero</button>
    <button class="t" id="payBtn" hidden>💳 Pagar tarjeta</button>
   </div>
-  <h2>Tus cuentas</h2>
+  <div class="h2row"><h2>Tus cuentas</h2><div class="acts"><button class="link" id="homeEdit">Editar</button><button class="link" data-addacc="1">+ Agregar</button></div></div>
   <div class="list" id="homeAccs"></div>
   <h2>Últimos movimientos</h2>
   <div class="list" id="homeLast"></div>
@@ -245,38 +296,63 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 
 <!-- MOVIMIENTOS -->
 <section class="view" id="v-movs" hidden>
+ <div class="seg" id="movSeg"><button data-sub="list" class="on">Lista</button><button data-sub="sum">Resumen del mes</button></div>
  <div class="mnav"><button data-m="-1" aria-label="Mes anterior">‹</button><b class="mlabel"></b><button data-m="1" aria-label="Mes siguiente">›</button></div>
- <div class="chips" id="accFilter"></div>
- <input class="search" id="q" type="search" placeholder="🔍  Buscar por nota o categoría">
- <div id="movList"></div>
+ <div id="movListView">
+  <input class="search" id="q" type="search" placeholder="🔍  Buscar nota, categoría o monto" autocomplete="off">
+  <div class="chips" id="typeFilter" style="padding-top:8px"></div>
+  <div class="fsel">
+   <select id="fAcc" aria-label="Filtrar por cuenta"></select>
+   <select id="fCur" aria-label="Filtrar por moneda"></select>
+   <select id="fCat" aria-label="Filtrar por categoría"></select>
+  </div>
+  <div class="fnote" id="fInfo"></div>
+  <div id="movList"></div>
+ </div>
+ <div id="movSumView" hidden>
+  <div class="kp">
+   <div class="card"><span>Entró</span><b class="amt i" id="sIn">0 Gs</b></div>
+   <div class="card"><span>Salió</span><b class="amt o" id="sOut">0 Gs</b></div>
+   <div class="card net" style="display:block">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="sNetL">Te quedó</span><b id="sNet">0 Gs</b></div>
+    <div id="sMeter"></div>
+   </div>
+  </div>
+  <h2>¿En qué gastaste?</h2>
+  <div class="card" id="sOutBars"></div>
+  <h2>Gastos de los últimos 6 meses</h2>
+  <div class="card"><div class="trend" id="sTrend" role="list"></div></div>
+  <h2>¿De dónde vino tu dinero?</h2>
+  <div class="card" id="sInBars"></div>
+  <p class="note" style="margin:12px 4px">Pasar dinero entre tus cuentas (también entre guaraníes y dólares) y pagar la tarjeta no cuentan como gasto ni como ingreso. <span id="sRateNote"></span></p>
+ </div>
 </section>
 
-<!-- RESUMEN -->
-<section class="view" id="v-sum" hidden>
- <div class="mnav"><button data-m="-1" aria-label="Mes anterior">‹</button><b class="mlabel"></b><button data-m="1" aria-label="Mes siguiente">›</button></div>
- <div class="kp">
-  <div class="card"><span>Entró</span><b class="amt i" id="sIn">Gs. 0</b></div>
-  <div class="card"><span>Salió</span><b class="amt o" id="sOut">Gs. 0</b></div>
-  <div class="card net" style="display:block">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="sNetL">Te quedó</span><b id="sNet">Gs. 0</b></div>
-   <div id="sMeter"></div>
+<!-- CONFIGURACIÓN -->
+<section class="view" id="v-cfg" hidden>
+ <div class="h2row" style="margin-top:4px"><h2>Cuentas, tarjetas y efectivo</h2></div>
+ <div class="list" id="accList"></div>
+ <button class="btn" data-addacc="1" style="margin-top:12px">+ Agregar cuenta</button>
+
+ <h2>Moneda y tasa de cambio</h2>
+ <div class="card stack">
+  <div>
+   <div class="fl" style="margin-top:0">Mostrar los totales en</div>
+   <div class="seg" id="pCur" style="margin-bottom:0"><button data-c="GS">Guaraníes (Gs)</button><button data-c="USD">Dólares ($)</button></div>
+  </div>
+  <div>
+   <div class="fl">Tasa de cambio de referencia</div>
+   <div class="ratebox"><span>1 US$ =</span><input class="inp money" data-cur="GS" id="pRate" inputmode="numeric" autocomplete="off" aria-label="Guaraníes por dólar"><span>Gs</span></div>
+   <p class="note" style="margin:8px 2px 0">Se usa solo para sumar cuentas en distintas monedas y para sugerir el monto al pasar dinero entre guaraníes y dólares. Tus saldos no cambian.</p>
   </div>
  </div>
- <h2>¿En qué gastaste?</h2>
- <div class="card" id="sOutBars"></div>
- <h2>Gastos de los últimos 6 meses</h2>
- <div class="card"><div class="trend" id="sTrend" role="list"></div></div>
- <h2>¿De dónde vino tu dinero?</h2>
- <div class="card" id="sInBars"></div>
- <p class="note" style="margin:12px 4px">Pasar dinero entre tus cuentas y pagar la tarjeta no cuentan como gasto ni como ingreso (las compras con la tarjeta ya se contaron como gasto).</p>
-</section>
 
-<!-- CUENTAS -->
-<section class="view" id="v-accs" hidden>
- <div class="list" id="accList"></div>
- <button class="btn" id="addAcc" style="margin-top:12px">+ Agregar cuenta</button>
+ <h2>Apariencia</h2>
+ <div class="seg" id="pTheme"><button data-th="light">☀️ Claro</button><button data-th="dark">🌙 Oscuro</button><button data-th="system">⚙️ Sistema</button></div>
+
  <h2>Categorías</h2>
  <button class="btn sec" id="addCat">+ Agregar categoría propia</button>
+
  <h2>Tus datos</h2>
  <p class="note" style="margin:0 4px 12px">Todo se guarda solo en este celular, no en internet. Guarda una copia de vez en cuando (por ejemplo en WhatsApp o Drive) por si cambias o pierdes el teléfono.</p>
  <div class="stack">
@@ -293,8 +369,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <nav id="nav" aria-label="Secciones">
   <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
   <button data-go="movs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</button>
-  <button data-go="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
-  <button data-go="accs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/></svg>Cuentas</button>
+  <button data-go="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configuración</button>
  </nav>
  <button class="fab" id="fab" aria-label="Nuevo movimiento">+</button>
 </div>
@@ -308,7 +383,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   </div>
   <div class="amtbox">
    <label for="mAmt" id="mAmtL">¿Cuánto?</label>
-   <div class="amtin"><span>Gs.</span><input id="mAmt" inputmode="numeric" pattern="[0-9.]*" autocomplete="off" placeholder="0" enterkeyhint="next"></div>
+   <div class="amtin"><input id="mAmt" class="money" data-cur="GS" inputmode="numeric" autocomplete="off" placeholder="0" enterkeyhint="next"><span id="mSym">Gs</span></div>
   </div>
   <div class="err" id="mErr"></div>
   <div class="payinfo glass" id="mPayInfo" hidden></div>
@@ -319,7 +394,13 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   </div>
   <div id="mCatBox"><div class="fl">¿En qué?</div><div class="cg" id="mCats"></div></div>
   <div class="fl" id="mAccL">¿De qué cuenta?</div><div class="wrapchips" id="mAccs"></div>
-  <div id="mToBox"><div class="fl" id="mToL">¿A qué cuenta?</div><div class="wrapchips" id="mTos"></div></div>
+  <div id="mToBox"><div class="fl" id="mToL">¿A qué cuenta?</div><div class="wrapchips" id="mTos"></div>
+   <div class="xbox glass" id="mX" hidden>
+    <label class="fl" for="mAmt2" id="mXL" style="display:block;margin:0 0 8px">¿Cuánto llega?</label>
+    <div class="xin"><span id="mXSym">Gs</span><input class="inp money" data-cur="GS" id="mAmt2" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <p class="note" id="mXNote" style="margin:8px 2px 0"></p>
+   </div>
+  </div>
   <div class="fl">¿Cuándo?</div>
   <div class="wrapchips" id="mDays"><button class="chip" data-d="0">Hoy</button><button class="chip" data-d="1">Ayer</button><button class="chip" data-d="x">Otra fecha</button></div>
   <input class="inp" type="date" id="mDate" style="margin-top:8px" hidden>
@@ -336,12 +417,20 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   <div class="kinds" id="aKinds"><button data-k="cash"><span>💵</span>Efectivo</button><button data-k="bank"><span>🏦</span>Banco</button><button data-k="card"><span>💳</span>Tarjeta de crédito</button><button data-k="other"><span>👛</span>Billetera u otra</button></div>
   <div class="fl">Nombre</div>
   <input class="inp" id="aName" placeholder="Ej.: Itaú, Ueno, Billetera" autocomplete="off">
+  <div class="fl">Moneda</div>
+  <div class="seg" id="aCur" style="margin-bottom:0"><button data-c="GS">Guaraníes (Gs)</button><button data-c="USD">Dólares ($)</button></div>
+  <p class="note" id="aCurNote" hidden style="margin:6px 4px 0">La moneda no se puede cambiar porque la cuenta ya tiene movimientos.</p>
   <div id="aLimBox"><div class="fl">Límite total de la tarjeta</div>
-  <input class="inp" id="aLim" inputmode="numeric" placeholder="Gs. 0" autocomplete="off"></div>
+  <input class="inp money" data-cur="GS" id="aLim" inputmode="numeric" placeholder="0" autocomplete="off"></div>
   <div class="fl" id="aInitL">¿Cuánto tiene hoy?</div>
-  <input class="inp" id="aInit" inputmode="numeric" placeholder="Gs. 0" autocomplete="off">
+  <input class="inp money" data-cur="GS" id="aInit" inputmode="numeric" placeholder="0" autocomplete="off">
   <p class="note" id="aInitNote">Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.</p>
-  <button class="btn sec" id="aPay" hidden style="margin-top:12px">💳 Pagar esta tarjeta</button>
+  <div class="fl">Color</div>
+  <div class="swatches" id="aColors"></div>
+  <div class="fl">Ícono</div>
+  <div class="wrapchips icons" id="aIcons"></div>
+  <button class="btn sec" id="aPay" hidden style="margin-top:16px">💳 Pagar esta tarjeta</button>
+  <button class="btn sec" id="aSee" hidden style="margin-top:10px">Ver movimientos de esta cuenta</button>
   <div style="margin-top:22px"><button class="btn dan" id="aDel" hidden>Eliminar esta cuenta</button></div>
  </div>
  <div class="sf"><div class="wrap"><div class="err" id="aErr"></div><button class="btn" id="aSave">Guardar</button></div></div>
@@ -361,18 +450,55 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <div class="sf"><div class="wrap"><div class="err" id="cErr"></div><button class="btn" id="cSave">Agregar</button></div></div>
 </div>
 
+<!-- Confirmación propia -->
+<div class="modal" id="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgX">
+ <div class="mbox"><b id="dlgT"></b><p id="dlgX"></p><div class="mact"><button class="btn sec" id="dlgNo">Cancelar</button><button class="btn red" id="dlgOk">Borrar</button></div></div>
+</div>
+
 <div id="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo" hidden>Deshacer</button></div>
 
 <script>
 {
-const VERSION='2.0';
-const SCHEMA=2;
+const VERSION='3.0';
+const SCHEMA=3;
+const DEF_RATE=6000; // Gs por 1 US$ (solo referencia; se cambia en Configuración)
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=new Intl.NumberFormat('es-PY',{maximumFractionDigits:0});
-const gs=n=>(n<0?'−':'')+'Gs. '+nf.format(Math.abs(Math.round(n||0)));
-const gsShort=n=>{n=Math.round(n||0);const a=Math.abs(n);if(a>=1e9)return (n/1e9).toFixed(1).replace('.',',').replace(',0','')+' mil M';if(a>=1e6)return (n/1e6).toFixed(1).replace('.',',').replace(',0','')+' M';if(a>=1e3)return Math.round(n/1e3)+' mil';return nf.format(n)};
-const num=s=>parseInt(String(s).replace(/\D/g,''),10)||0;
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const fin=(x,d=0)=>{const n=Number(x);return Number.isFinite(n)?n:d};
+const arr=x=>Array.isArray(x)?x:[];
+
+/* ---------- monedas ----------
+ Los montos se guardan en la unidad mínima de la moneda de su cuenta:
+ GS = guaraníes enteros; USD = centavos (240.50 US$ = 24050). Así no hay errores de decimales. */
+const curOf=c=>c==='USD'?'USD':'GS';
+const grp=(s,sep)=>s.replace(/\B(?=(\d{3})+(?!\d))/g,sep);
+function fmtNum(v,cur){
+ v=Math.abs(Math.round(fin(v)));
+ if(curOf(cur)==='USD')return grp(String(Math.floor(v/100)),',')+'.'+String(v%100).padStart(2,'0');
+ return grp(String(v),'.');
+}
+// 1.250.000 Gs  ·  $240.50
+function money(v,cur){v=Math.round(fin(v));const s=curOf(cur)==='USD'?'$'+fmtNum(v,'USD'):fmtNum(v,'GS')+' Gs';return (v<0?'−':'')+s}
+function short(v,cur){
+ v=Math.round(fin(v));const neg=v<0?'−':'';let a=Math.abs(v);
+ if(curOf(cur)==='USD'){a/=100;return neg+'$'+(a>=1e6?(a/1e6).toFixed(1).replace(/\.0$/,'')+'M':a>=1e3?(a/1e3).toFixed(1).replace(/\.0$/,'')+'k':String(Math.round(a)))}
+ const d=x=>x.toFixed(1).replace('.',',').replace(/,0$/,'');
+ return neg+(a>=1e9?d(a/1e9)+' mil M':a>=1e6?d(a/1e6)+' M':a>=1e3?Math.round(a/1e3)+' mil':String(a));
+}
+// Lee lo que escribió la persona. En dólares acepta 240.50 o 240,50 (2 decimales como máximo).
+function parseAmt(s,cur){
+ s=String(s??'');
+ if(curOf(cur)==='GS')return parseInt(s.replace(/\D/g,''),10)||0;
+ s=s.replace(/[^\d.,]/g,'');
+ const i=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));
+ let ip=s,dp='';
+ if(i>=0&&s.length-i-1<=2){ip=s.slice(0,i);dp=s.slice(i+1)}
+ return (parseInt(ip.replace(/\D/g,''),10)||0)*100+(parseInt((dp+'00').slice(0,2),10)||0);
+}
+const inputVal=(n,cur)=>n?fmtNum(n,cur):'';
+const SYM=c=>curOf(c)==='USD'?'$':'Gs';
+
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayAgo=k=>{const d=new Date();d.setDate(d.getDate()-k);return ymd(d)};
@@ -380,9 +506,9 @@ const today=()=>dayAgo(0);
 const DAY=864e5;
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const mLabel=m=>{const [y,mm]=m.split('-');return MES[+mm-1]+' '+y};
+const mLabel=m=>{const [y,mm]=String(m??'').split('-');return (MES[+mm-1]??'')+' '+(y??'')};
 const shiftM=(m,k)=>{let [y,mm]=m.split('-').map(Number);mm+=k;while(mm<1){mm+=12;y--}while(mm>12){mm-=12;y++}return y+'-'+pad(mm)};
-const dayLabel=d=>{if(d===today())return 'Hoy';if(d===dayAgo(1))return 'Ayer';const [y,m,dd]=d.split('-').map(Number);const x=new Date(y,m-1,dd);return DIA[x.getDay()]+' '+dd+' de '+MES[m-1]};
+const dayLabel=d=>{if(d===today())return 'Hoy';if(d===dayAgo(1))return 'Ayer';const [y,m,dd]=String(d).split('-').map(Number);const x=new Date(y,m-1,dd);const lbl=(DIA[x.getDay()]??'')+' '+dd+' de '+(MES[m-1]??'');return y===new Date().getFullYear()?lbl:lbl+' de '+y};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 const CATS={
@@ -391,231 +517,412 @@ const CATS={
 };
 const ICONS=['🏷️','🐶','🚗','👶','💇','🏋️','✈️','⚽','🎮','📚','🍺','☕','🎵','💻','🔧','❤️','🙏','🌱'];
 const KIND={cash:['Efectivo','💵'],bank:['Banco','🏦'],card:['Tarjeta de crédito','💳'],other:['Billetera u otra','👛']};
+const KCOLOR={cash:'#16a34a',bank:'#2563eb',card:'#7c3aed',other:'#ea580c'};
+const COLORS=['#16a34a','#2563eb','#7c3aed','#ea580c','#db2777','#0891b2','#ca8a04','#dc2626','#64748b'];
+const AICONS=['💵','🏦','💳','👛','🐷','💰','🪙','💼','🏠','📈','🧾','✈️','🛒','🎓'];
+const TLABEL={in:'Ingreso',out:'Gasto',tr:'Pasar dinero'};
 
 /* ---------- datos (se guardan en el celular) ---------- */
-// Misma clave que la versión 1.x: los datos existentes se leen tal cual.
+// Misma clave que las versiones 1.x y 2.0: los datos existentes se leen tal cual.
 const KEY='miscuentas.datos.v1';
-const KEEP=KEY+'.antes-de-2.0';
-const clean=s=>({accounts:s.accounts||{},movs:s.movs||{},cats:s.cats||{},prefs:s.prefs||{},v:s.v||1});
+const KEEP=KEY+'.antes-de-3.0';
+const THEME_KEY='miscuentas.tema';
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
+const clean=s=>{s=obj(s);return {accounts:{...obj(s.accounts)},movs:{...obj(s.movs)},cats:{...obj(s.cats)},prefs:{...obj(s.prefs)},v:fin(s.v,1)}};
 let D=clean({});
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)D=clean(s)}catch(e){}
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw){
+  try{D=clean(JSON.parse(raw))}
+  catch(e){try{localStorage.setItem(KEY+'.danado-'+Date.now(),raw)}catch(x){}} // nunca se pisa algo que no se pudo leer
+ }
+}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('No se pudo guardar en el celular. ¿Tiene espacio libre?')}}
-// Migración a 2.0: solo agrega campos nuevos; no cambia cuentas ni movimientos.
+
+// Deja cada dato con la forma esperada, aunque venga incompleto o de una copia vieja.
+function normalize(){
+ for(const [id,a] of Object.entries(D.accounts)){
+  if(!a||typeof a!=='object'||Array.isArray(a)){delete D.accounts[id];continue}
+  a.name=String(a.name??'').trim()||'Cuenta';
+  if(!KIND[a.kind])a.kind='other';
+  a.cur=curOf(a.cur);
+  a.initial=Math.round(fin(a.initial));
+  if(a.limit!==undefined){a.limit=Math.round(fin(a.limit));if(!(a.limit>0))delete a.limit}
+  a.created=fin(a.created);
+  if(typeof a.color!=='string'||!/^#[0-9a-f]{6}$/i.test(a.color))a.color=KCOLOR[a.kind];
+  if(typeof a.icon!=='string'||!a.icon||a.icon.length>16)a.icon=KIND[a.kind][1];
+ }
+ for(const [id,m] of Object.entries(D.movs)){
+  if(!m||typeof m!=='object'||!DATE.test(String(m.date??''))||!['in','out','tr'].includes(m.type)){delete D.movs[id];continue}
+  m.amount=Math.abs(Math.round(fin(m.amount)));
+  m.acc=String(m.acc??'');
+  if(m.type==='tr'){
+   m.to=String(m.to??'');delete m.cat;
+   if(m.amountTo!==undefined){const x=Number(m.amountTo);if(Number.isFinite(x))m.amountTo=Math.abs(Math.round(x));else delete m.amountTo}
+  }else{delete m.to;delete m.amountTo;m.cat=String(m.cat??'').trim()||(m.type==='in'?'Otros ingresos':'Otros gastos')}
+  m.desc=String(m.desc??'');m.created=fin(m.created);
+ }
+ for(const [id,c] of Object.entries(D.cats)){
+  if(!c||typeof c!=='object'||!String(c?.name??'').trim()||!['in','out'].includes(c?.type)){delete D.cats[id];continue}
+  c.name=String(c.name).trim();if(typeof c.icon!=='string'||!c.icon)c.icon='🏷️';
+ }
+ const p=D.prefs;
+ p.cur=curOf(p.cur);
+ if(!(fin(p.rate)>0))p.rate=DEF_RATE;else p.rate=Math.round(fin(p.rate));
+ if(p.merch!==undefined&&(!p.merch||typeof p.merch!=='object'||Array.isArray(p.merch)))delete p.merch;
+}
+// Migración a 3.0: guarda una copia de lo anterior y solo agrega campos (moneda GS, color, ícono, tasa).
 function migrate(){
- if(D.v>=SCHEMA)return;
- try{const raw=localStorage.getItem(KEY);if(raw&&!localStorage.getItem(KEEP))localStorage.setItem(KEEP,raw)}catch(e){}
- for(const k of Object.keys(D.movs)){const m=D.movs[k];if(!m||typeof m!=='object'||!m.date||!m.type)delete D.movs[k];else m.amount=Math.round(+m.amount||0)}
- delete D.prefs.wFirst; // ya no hay guía del Wallet
- if(!D.prefs.bkBase)D.prefs.bkBase=Date.now(); // desde cuándo contar para el aviso de copia
- D.v=SCHEMA;
- if(Object.keys(D.accounts).length||Object.keys(D.movs).length)save();
+ const old=D.v<SCHEMA;
+ if(old){try{const raw=localStorage.getItem(KEY);if(raw&&!localStorage.getItem(KEEP))localStorage.setItem(KEEP,raw)}catch(e){}}
+ normalize();
+ if(old){
+  delete D.prefs.wFirst;
+  if(!D.prefs.bkBase)D.prefs.bkBase=Date.now();
+  D.v=SCHEMA;
+  if(Object.keys(D.accounts).length||Object.keys(D.movs).length)save();
+ }
 }
 migrate();
 try{navigator.storage?.persist?.()}catch(e){}
 
-const allCats=t=>[...CATS[t],...Object.values(D.cats).filter(c=>c.type===t).map(c=>[c.name,c.icon||'🏷️'])];
-const catIcon=(t,name)=>(allCats(t).find(c=>c[0]===name)||[0,t==='in'?'💰':'📦'])[1];
-const accs=()=>Object.entries(D.accounts).sort((a,b)=>(a[1].created||0)-(b[1].created||0));
-const cards=()=>accs().filter(([,a])=>a.kind==='card');
-const accName=id=>D.accounts[id]?.name||'Cuenta eliminada';
+const pref=()=>curOf(D.prefs?.cur);
+const rate=()=>{const r=fin(D.prefs?.rate);return r>0?r:DEF_RATE};
+// Convierte entre monedas con la tasa de referencia (en unidades mínimas).
+function conv(v,from,to){from=curOf(from);to=curOf(to);v=fin(v);if(from===to)return v;return from==='USD'?Math.round(v/100*rate()):Math.round(v/rate()*100)}
+
+const allCats=t=>[...arr(CATS[t]),...Object.values(D.cats).filter(c=>c?.type===t).map(c=>[c.name,c.icon||'🏷️'])];
+const catIcon=(t,name)=>(allCats(t).find(c=>c[0]===name)??[0,t==='in'?'💰':'📦'])[1];
+const accs=()=>Object.entries(D.accounts).sort((a,b)=>fin(a[1]?.created)-fin(b[1]?.created));
+const cards=()=>accs().filter(([,a])=>a?.kind==='card');
+const accName=id=>D.accounts[id]?.name??'Cuenta eliminada';
+const accCur=id=>curOf(D.accounts[id]?.cur);
 const isCard=id=>D.accounts[id]?.kind==='card';
+const curs=()=>new Set(accs().map(([,a])=>curOf(a?.cur)));
+const movCur=m=>accCur(m?.acc);
+// Lo que llega a la cuenta destino (en su moneda). Sin amountTo, es el mismo monto.
+const trTo=m=>m?.amountTo!==undefined?fin(m.amountTo):fin(m?.amount);
+const sortMovs=list=>list.sort((x,y)=>String(y[1]?.date).localeCompare(String(x[1]?.date))||fin(y[1]?.created)-fin(x[1]?.created));
+
 function balances(){
- const b={};for(const id in D.accounts)b[id]=D.accounts[id].initial||0;
+ const b={};for(const [id,a] of Object.entries(D.accounts))b[id]=fin(a?.initial);
  for(const m of Object.values(D.movs)){
-  if(m.type==='in'&&m.acc in b)b[m.acc]+=m.amount;
-  if(m.type==='out'&&m.acc in b)b[m.acc]-=m.amount;
-  if(m.type==='tr'){if(m.acc in b)b[m.acc]-=m.amount;if(m.to in b)b[m.to]+=m.amount}
+  if(!m)continue;const amt=fin(m.amount);
+  if(m.type==='in'&&m.acc in b)b[m.acc]+=amt;
+  if(m.type==='out'&&m.acc in b)b[m.acc]-=amt;
+  if(m.type==='tr'){if(m.acc in b)b[m.acc]-=amt;if(m.to in b)b[m.to]+=trTo(m)}
  }
  return b;
 }
-// Gastos e ingresos del mes. Pasar dinero y pagar la tarjeta (type 'tr') no cuentan.
-function monthTotals(month,acc){
- let i=0,o=0;const ci={},co={};
+// Ingresos y gastos del mes, en la moneda preferida. Pasar dinero y pagar la tarjeta (type 'tr') NO cuentan,
+// así una transferencia (aunque sea de dólares a guaraníes) nunca infla los totales.
+function monthTotals(month){
+ let i=0,o=0;const ci={},co={},P=pref();
  for(const m of Object.values(D.movs)){
-  if(!m.date.startsWith(month)||(acc&&m.acc!==acc))continue;
-  if(m.type==='in'){i+=m.amount;ci[m.cat]=(ci[m.cat]||0)+m.amount}
-  if(m.type==='out'){o+=m.amount;co[m.cat]=(co[m.cat]||0)+m.amount}
+  if(!m||!String(m.date).startsWith(month)||m.type==='tr')continue;
+  const v=conv(m.amount,movCur(m),P);
+  if(m.type==='in'){i+=v;ci[m.cat]=(ci[m.cat]??0)+v}
+  if(m.type==='out'){o+=v;co[m.cat]=(co[m.cat]??0)+v}
  }
  return {i,o,ci,co};
 }
 
 /* ---------- estado de pantalla ---------- */
-const ui={view:'home',month:today().slice(0,7),acc:'',q:''};
-const TITLES={home:'Mis cuentas',movs:'Movimientos',sum:'Resumen',accs:'Cuentas'};
+const ui={view:'home',sub:'list',month:today().slice(0,7),acc:'',type:'',cur:'',cat:'',q:'',homeEdit:false};
+const TITLES={home:'Mis cuentas',movs:'Movimientos',cfg:'Configuración'};
 
+function accIcon(a){const c=a?.color??'#64748b';return `<span class="ic" style="background:${esc(c)}26;box-shadow:inset 0 0 0 1.5px ${esc(c)}55">${esc(a?.icon??'👛')}</span>`}
 function movRow(id,m,showDate){
- const tr=m.type==='tr',pay=tr&&isCard(m.to);
+ const tr=m.type==='tr',pay=tr&&isCard(m.to),cur=movCur(m);
  const ic=pay?'💳':tr?'⇄':catIcon(m.type,m.cat);
  const title=pay?'Pago de tarjeta':tr?'Pasaste dinero':m.cat;
  const sub=(tr?accName(m.acc)+' → '+accName(m.to):accName(m.acc))+(m.desc?' · '+m.desc:'');
- let cls='',sign='';
- if(m.type==='in'||(tr&&ui.acc&&m.to===ui.acc)){cls='i';sign='+'}
- else if(m.type==='out'||(tr&&ui.acc&&m.acc===ui.acc)){cls='o';sign='−'}
- return `<button class="row" data-mov="${esc(id)}"><span class="ic ${tr?'':m.type==='in'?'i':'o'}">${esc(ic)}</span><span class="rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="amt ${cls}">${sign}${gs(m.amount).replace('−','')}${showDate?`<small>${esc(dayLabel(m.date))}</small>`:''}</span></button>`;
+ let cls='',sign='',val=money(m.amount,cur).replace('−',''),extra='';
+ const toCur=tr?accCur(m.to):cur;
+ if(m.type==='in'){cls='i';sign='+'}
+ else if(m.type==='out'){cls='o';sign='−'}
+ else if(ui.acc&&m.to===ui.acc&&ui.view==='movs'){cls='i';sign='+';val=money(trTo(m),toCur).replace('−','')}
+ else if(ui.acc&&m.acc===ui.acc&&ui.view==='movs'){cls='o';sign='−'}
+ if(tr&&toCur!==cur&&!(ui.acc&&m.to===ui.acc&&ui.view==='movs'))extra='→ '+money(trTo(m),toCur);
+ const small=[extra,showDate?dayLabel(m.date):''].filter(Boolean).map(esc).join(' · ');
+ return `<button class="row" data-mov="${esc(id)}"><span class="ic ${tr?'':m.type==='in'?'i':'o'}">${esc(ic)}</span><span class="rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="amt ${cls}">${sign}${esc(val)}${small?`<small>${small}</small>`:''}</span></button>`;
 }
-function accRow(id,a,bal){
- const k=KIND[a.kind]||KIND.other;
- const card=a.kind==='card';
+function accRow(id,a,bal,edit){
+ const k=KIND[a?.kind]??KIND.other,cur=curOf(a?.cur),card=a?.kind==='card';
+ const attr=edit?`data-edit="${esc(id)}"`:`data-acc="${esc(id)}"`;
+ const badge=cur==='USD'?'<span class="badge">USD</span>':'';
+ bal=fin(bal);
  if(card&&a.limit){
   const debt=Math.max(0,-bal),avail=a.limit+bal,used=Math.min(100,debt/a.limit*100);
-  return `<button class="row" data-acc="${esc(id)}" style="flex-wrap:wrap"><span class="ic">${k[1]}</span><span class="rt"><b>${esc(a.name)}</b><small>Debes ${gs(debt)}</small><small>Límite ${gs(a.limit)}</small></span><span class="amt ${avail<0?'o':''}">${gs(avail)}<small>disponible</small></span><span class="track cardbar" style="flex:1 0 100%;margin:4px 0 2px 54px;max-width:calc(100% - 54px)"><i style="width:${used.toFixed(1)}%"></i></span></button>`;
+  return `<button class="row" ${attr} style="flex-wrap:wrap">${accIcon(a)}<span class="rt"><b>${esc(a.name)}${badge}</b><small>Debes ${money(debt,cur)}</small><small>Límite ${money(a.limit,cur)}</small></span><span class="amt ${avail<0?'o':''}">${money(avail,cur)}<small>disponible</small></span><span class="track cardbar" style="flex:1 0 100%;margin:4px 0 2px 54px;max-width:calc(100% - 54px)"><i style="width:${used.toFixed(1)}%"></i></span></button>`;
  }
- const val=card?(bal<0?gs(-bal)+'<small>lo que debes</small>':gs(bal)+'<small>a favor</small>'):gs(bal);
- return `<button class="row" data-acc="${esc(id)}"><span class="ic">${k[1]}</span><span class="rt"><b>${esc(a.name)}</b><small>${k[0]}</small></span><span class="amt ${bal<0?'o':''}">${val}</span></button>`;
+ const val=card?(bal<0?money(-bal,cur)+'<small>lo que debes</small>':money(bal,cur)+'<small>a favor</small>'):money(bal,cur);
+ return `<button class="row" ${attr}>${accIcon(a)}<span class="rt"><b>${esc(a?.name)}${badge}</b><small>${esc(k[0])}</small></span><span class="amt ${bal<0?'o':''}">${val}</span></button>`;
 }
 
 /* ---------- aviso de copia de seguridad ---------- */
-function backupAge(){const p=D.prefs;return Math.floor((Date.now()-(p.lastBackup||p.bkBase||Date.now()))/DAY)}
+function backupAge(){const p=D.prefs;return Math.floor((Date.now()-(fin(p.lastBackup)||fin(p.bkBase)||Date.now()))/DAY)}
 function drawBackup(){
  const p=D.prefs,days=backupAge(),hasData=Object.keys(D.movs).length>0;
- const show=hasData&&days>=7&&!(p.bkSnooze>Date.now());
+ const show=hasData&&days>=7&&!(fin(p.bkSnooze)>Date.now());
  $('bkHint').hidden=!show;
  if(show){
   $('bkHint').classList.toggle('warn',days>=14);
   $('bkTitle').textContent=days>=14?'💾 Hace '+days+' días sin copia de seguridad':'💾 ¿Guardamos una copia?';
   $('bkTxt').textContent=(p.lastBackup?'Tu última copia es de hace '+days+' días. ':'')+'Tus datos están solo en este celular. Una copia en WhatsApp o Drive te protege si lo pierdes.';
  }
- $('bkLast').textContent=p.lastBackup?'Última copia: '+(days===0?'hoy':days===1?'ayer':'hace '+days+' días')+'.':'Todavía no guardaste una copia desde esta versión.';
+ $('bkLast').textContent=p.lastBackup?'Última copia: '+(days===0?'hoy':days===1?'ayer':'hace '+days+' días')+'.':'Todavía no guardaste una copia.';
 }
 
 function render(){
- const b=balances(),list=accs();
- const tot=Object.values(b).reduce((s,v)=>s+v,0);
- $('total').textContent=gs(tot);
+ const b=balances(),list=accs(),P=pref(),cs=curs();
+ // total en la moneda preferida (las otras se convierten con la tasa de referencia)
+ const sub={GS:0,USD:0};for(const [id,a] of list)sub[curOf(a?.cur)]+=fin(b[id]);
+ $('total').textContent=money(sub[P]+conv(sub[P==='GS'?'USD':'GS'],P==='GS'?'USD':'GS',P),P);
  const hasCard=cards().length>0;
  $('totalL').textContent=hasCard?'Tienes en total (ya restando lo que debes en tarjetas)':'Tienes en total';
+ const both=cs.has('GS')&&cs.has('USD');
+ $('heroSplit').hidden=!both;
+ if(both)$('heroSplit').innerHTML=`<span>En guaraníes <b>${money(sub.GS,'GS')}</b></span><span>En dólares <b>${money(sub.USD,'USD')}</b></span><span>1 US$ = ${fmtNum(rate(),'GS')} Gs</span>`;
  $('payBtn').hidden=!hasCard;$('qa').classList.toggle('one',!hasCard);
  const cm=monthTotals(today().slice(0,7));
- $('topMonth').innerHTML=list.length?`<span>Este mes entró <b>${gs(cm.i)}</b></span><span>salió <b>${gs(cm.o)}</b></span>`:'';
+ $('topMonth').innerHTML=list.length?`<span>Este mes entró <b>${money(cm.i,P)}</b></span><span>salió <b>${money(cm.o,P)}</b></span>`:'';
  drawBackup();
 
  // inicio
  $('welcome').hidden=!!list.length;$('homeMain').hidden=!list.length;
- $('homeAccs').innerHTML=list.map(([id,a])=>accRow(id,a,b[id])).join('');
- const last=Object.entries(D.movs).sort((x,y)=>y[1].date.localeCompare(x[1].date)||(y[1].created||0)-(x[1].created||0)).slice(0,5);
+ if(!list.length)ui.homeEdit=false;
+ $('homeEdit').textContent=ui.homeEdit?'Listo':'Editar';
+ $('homeAccs').classList.toggle('edit-on',ui.homeEdit);
+ $('homeAccs').innerHTML=list.map(([id,a])=>accRow(id,a,b[id],ui.homeEdit)).join('');
+ const last=sortMovs(Object.entries(D.movs)).slice(0,5);
  $('homeLast').innerHTML=last.length?last.map(([id,m])=>movRow(id,m,true)).join(''):'<div class="empty">Todavía no registraste nada.<br>Toca el botón <b>+</b> de abajo para empezar.</div>';
 
  for(const e of document.querySelectorAll('.mlabel'))e.textContent=mLabel(ui.month);
 
- if(ui.view==='movs')renderMovs(list);
- if(ui.view==='sum')renderSum();
- if(ui.view==='accs'){
-  $('accList').innerHTML=list.length?list.map(([id,a])=>accRow(id,a,b[id])).join(''):'<div class="empty">Aún no tienes cuentas.</div>';
-  $('ver').textContent='Mis cuentas · versión '+VERSION;
+ if(ui.view==='movs'){
+  for(const x of $('movSeg').children)x.classList.toggle('on',x.dataset.sub===ui.sub);
+  $('movListView').hidden=ui.sub!=='list';$('movSumView').hidden=ui.sub!=='sum';
+  if(ui.sub==='sum')renderSum();else renderMovs(list,cs);
  }
+ if(ui.view==='cfg')renderCfg(list,b);
 }
-function renderMovs(list){
+
+/* ---------- movimientos: filtros y búsqueda ---------- */
+function renderMovs(list,cs){
  if(ui.acc&&!D.accounts[ui.acc])ui.acc='';
- $('accFilter').innerHTML=`<button class="chip ${ui.acc?'':'on'}" data-f="">Todas</button>`+list.map(([id,a])=>`<button class="chip ${ui.acc===id?'on':''}" data-f="${esc(id)}">${esc(a.name)}</button>`).join('');
- const q=ui.q.trim().toLowerCase();
- const rows=Object.entries(D.movs).filter(([,m])=>m.date.startsWith(ui.month)&&(!ui.acc||m.acc===ui.acc||m.to===ui.acc)&&(!q||((m.cat||'')+' '+(m.desc||'')+' '+accName(m.acc)).toLowerCase().includes(q)))
-  .sort((x,y)=>y[1].date.localeCompare(x[1].date)||(y[1].created||0)-(x[1].created||0));
+ const multi=cs.size>1;if(!multi)ui.cur='';
+ if(ui.type==='tr')ui.cat='';
+ const T=[['','Todos'],['out','Gastos'],['in','Ingresos'],['tr','Transferencias']];
+ $('typeFilter').innerHTML=T.map(([v,l])=>`<button class="chip ${ui.type===v?'on':''}" data-ft="${v}">${l}</button>`).join('');
+ const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
+ $('fAcc').innerHTML=opt('','Cuenta',ui.acc)+list.map(([id,a])=>opt(id,(a?.icon??'')+' '+(a?.name??''),ui.acc)).join('');
+ $('fCur').hidden=!multi;
+ $('fCur').innerHTML=opt('','Moneda',ui.cur)+opt('GS','Solo Gs',ui.cur)+opt('USD','Solo USD',ui.cur);
+ const catOpts=t=>allCats(t).map(([n,i])=>opt(n,i+' '+n,ui.cat)).join('');
+ $('fCat').hidden=ui.type==='tr';
+ $('fCat').innerHTML=opt('','Categoría',ui.cat)+(ui.type!=='in'?`<optgroup label="Gastos">${catOpts('out')}</optgroup>`:'')+(ui.type!=='out'?`<optgroup label="Ingresos">${catOpts('in')}</optgroup>`:'');
+ for(const s of ['fAcc','fCur','fCat'])$(s).classList.toggle('on',!!$(s).value);
+
+ const q=ui.q.trim().toLowerCase(),qd=q.replace(/[^\d]/g,'');
+ const rows=sortMovs(Object.entries(D.movs).filter(([,m])=>{
+  if(!m)return false;
+  if(!q&&!String(m.date).startsWith(ui.month))return false; // al buscar, busca en todos los meses
+  if(ui.type&&m.type!==ui.type)return false;
+  if(ui.acc&&m.acc!==ui.acc&&m.to!==ui.acc)return false;
+  if(ui.cur&&movCur(m)!==ui.cur&&!(m.type==='tr'&&accCur(m.to)===ui.cur))return false;
+  if(ui.cat&&(m.type==='tr'||m.cat!==ui.cat))return false;
+  if(q){
+   const txt=[m.cat,m.desc,accName(m.acc),m.to?accName(m.to):'',TLABEL[m.type]].join(' ').toLowerCase();
+   const amt=String(Math.round(fin(m.amount)/(movCur(m)==='USD'?100:1)));
+   if(!txt.includes(q)&&!(qd&&qd.length===q.replace(/[\s.,$]/g,'').length&&amt.includes(qd)))return false;
+  }
+  return true;
+ }));
+ const filtered=!!(ui.type||ui.acc||ui.cur||ui.cat||q);
+ const info=[];
+ if(q)info.push(`Buscando en todos los meses · ${rows.length} resultado${rows.length===1?'':'s'}`);
+ else if(filtered)info.push(`${rows.length} movimiento${rows.length===1?'':'s'} con este filtro`);
+ $('fInfo').innerHTML=(info.length?`<span>${esc(info[0])}</span>`:'<span></span>')+(filtered?'<button class="link" id="fClear">Quitar filtros</button>':'');
+
  let html='',cur='';
- const groups={};for(const [,m] of rows){groups[m.date]=(groups[m.date]||0)+(m.type==='in'?m.amount:m.type==='out'?-m.amount:0)}
+ const groups={};
+ for(const [,m] of rows){if(m.type==='tr')continue;const g=groups[m.date]??(groups[m.date]={GS:0,USD:0});g[movCur(m)]+=m.type==='in'?m.amount:-m.amount}
  for(const [id,m] of rows){
-  if(m.date!==cur){if(cur)html+='</div>';cur=m.date;const g=groups[cur];html+=`<div class="day"><span>${esc(dayLabel(cur))}</span><span>${g?(g>0?'+':'')+gs(g):''}</span></div><div class="list">`}
+  if(m.date!==cur){
+   if(cur)html+='</div>';cur=m.date;
+   const g=groups[cur]??{},tot=['GS','USD'].filter(c=>g[c]).map(c=>(g[c]>0?'+':'')+money(g[c],c)).join(' · ');
+   html+=`<div class="day"><span>${esc(dayLabel(cur))}</span><span>${tot}</span></div><div class="list">`;
+  }
   html+=movRow(id,m,false);
  }
  if(cur)html+='</div>';
- $('movList').innerHTML=html||`<div class="empty">${Object.keys(D.movs).length?'No hay movimientos en '+esc(mLabel(ui.month))+(ui.acc||q?' con ese filtro':'')+'.':'Todavía no hay movimientos.'}</div>`;
+ const any=Object.keys(D.movs).length>0;
+ $('movList').innerHTML=html||`<div class="empty">${!any?'Todavía no hay movimientos.<br>Toca el botón <b>+</b> de abajo para registrar el primero.':q?'No encontramos nada con “'+esc(ui.q.trim())+'”.':filtered?'No hay movimientos en '+esc(mLabel(ui.month))+' con estos filtros.':'No hay movimientos en '+esc(mLabel(ui.month))+'.'}${filtered?'<br><button class="link" id="fClear2">Quitar filtros</button>':''}</div>`;
 }
+function clearFilters(){ui.type='';ui.acc='';ui.cur='';ui.cat='';ui.q='';$('q').value='';render()}
+
 function renderSum(){
- const t=monthTotals(ui.month),prev=monthTotals(shiftM(ui.month,-1));
- $('sIn').textContent=gs(t.i);$('sOut').textContent=gs(t.o);
- const net=t.i-t.o;$('sNet').textContent=gs(net);$('sNet').className='amt '+(net>0?'i':net<0?'o':'');
+ const P=pref(),t=monthTotals(ui.month),prev=monthTotals(shiftM(ui.month,-1));
+ $('sIn').textContent=money(t.i,P);$('sOut').textContent=money(t.o,P);
+ const net=t.i-t.o;$('sNet').textContent=money(net,P);$('sNet').className='amt '+(net>0?'i':net<0?'o':'');
  $('sNetL').textContent=net<0?'Gastaste más de lo que entró':'Te quedó';
- // cuánto de lo que entró se gastó
  if(t.i>0){const p=Math.round(t.o/t.i*100);
   $('sMeter').innerHTML=`<div class="meter" role="img" aria-label="Gastaste ${p}% de lo que entró"><i style="width:${Math.min(100,p)}%"></i></div><div class="mcap"><span>Gastaste el ${p}% de lo que entró</span><span>${p>100?'⚠️':''}</span></div>`;
  }else $('sMeter').innerHTML='';
  const pm=MES[+shiftM(ui.month,-1).slice(5)-1].slice(0,3)+'.';
- const bars=(o,po,tp,tot,none)=>{const e=Object.entries(o).sort((x,y)=>y[1]-x[1]);if(!e.length)return `<div class="empty">${none}</div>`;const mx=e[0][1];
-  return e.map(([c,v])=>{const pv=po[c]||0;let d='';
+ const bars=(o,po,tp,tot,none)=>{const e=Object.entries(o).sort((x,y)=>y[1]-x[1]);if(!e.length||!tot)return `<div class="empty">${none}</div>`;const mx=e[0][1]||1;
+  return e.map(([c,v])=>{const pv=po[c]??0;let d='';
    if(pv){const ch=Math.round((v-pv)/pv*100);d=ch===0?'Igual que en '+pm:(ch>0?'▲ ':'▼ ')+Math.abs(ch)+'% que en '+pm}else if(Object.keys(po).length)d='No hubo en '+pm;
-   return `<div class="bar"><div class="bh"><span>${esc(catIcon(tp,c))} ${esc(c)} <span class="pct">${Math.round(v/tot*100)}%</span></span><span>${gs(v)}</span></div><div class="track ${tp==='in'?'i':''}"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div>${d?`<small class="delta">${esc(d)}</small>`:''}</div>`}).join('')};
+   return `<div class="bar"><div class="bh"><span>${esc(catIcon(tp,c))} ${esc(c)} <span class="pct">${Math.round(v/tot*100)}%</span></span><span>${money(v,P)}</span></div><div class="track ${tp==='in'?'i':''}"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div>${d?`<small class="delta">${esc(d)}</small>`:''}</div>`}).join('')};
  $('sOutBars').innerHTML=bars(t.co,prev.co,'out',t.o,'No hay gastos este mes.');
  $('sInBars').innerHTML=bars(t.ci,prev.ci,'in',t.i,'No hay ingresos este mes.');
- // 6 meses de gastos, el mes elegido resaltado
  const ms=[...Array(6)].map((_,k)=>shiftM(ui.month,k-5)),vals=ms.map(m=>monthTotals(m).o),mx=Math.max(...vals,1);
- $('sTrend').innerHTML=ms.map((m,k)=>`<button role="listitem" data-tm="${m}" class="${m===ui.month?'on':''}" aria-label="${esc(mLabel(m))}: ${gs(vals[k])}">${m===ui.month?`<span class="val">${gsShort(vals[k])}</span>`:''}<span class="col" style="height:${Math.max(3,vals[k]/mx*100).toFixed(1)}%"></span><small>${MES[+m.slice(5)-1].slice(0,3)}</small></button>`).join('');
+ $('sTrend').innerHTML=ms.map((m,k)=>`<button role="listitem" data-tm="${m}" class="${m===ui.month?'on':''}" aria-label="${esc(mLabel(m))}: ${money(vals[k],P)}">${m===ui.month?`<span class="val">${short(vals[k],P)}</span>`:''}<span class="col" style="height:${Math.max(3,vals[k]/mx*100).toFixed(1)}%"></span><small>${MES[+m.slice(5)-1].slice(0,3)}</small></button>`).join('');
+ $('sRateNote').textContent=curs().size>1?'Los montos en '+(P==='GS'?'dólares':'guaraníes')+' se suman convertidos a 1 US$ = '+fmtNum(rate(),'GS')+' Gs.':'';
 }
 
+/* ---------- configuración ---------- */
+function getTheme(){try{return localStorage.getItem(THEME_KEY)||'system'}catch(e){return 'system'}}
+const darkMQ=window.matchMedia?.('(prefers-color-scheme: dark)');
+function applyTheme(){
+ const t=getTheme(),d=t==='dark'||(t!=='light'&&!!darkMQ?.matches);
+ const r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';
+ $('themeColor')?.setAttribute('content',d?'#08100d':'#eef2f0');
+}
+darkMQ?.addEventListener?.('change',applyTheme);
+function renderCfg(list,b){
+ $('accList').innerHTML=list.length?list.map(([id,a])=>accRow(id,a,b[id],true)).join(''):'<div class="empty">Aún no tienes cuentas. Agrega tu efectivo, tus cuentas del banco o tus tarjetas.</div>';
+ for(const x of $('pCur').children)x.classList.toggle('on',x.dataset.c===pref());
+ if(document.activeElement!==$('pRate'))$('pRate').value=fmtNum(rate(),'GS');
+ const th=getTheme();for(const x of $('pTheme').children)x.classList.toggle('on',x.dataset.th===th);
+ $('ver').textContent='Mis cuentas · versión '+VERSION;
+}
+$('pCur').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;D.prefs.cur=curOf(c);save();render()});
+$('pRate').addEventListener('change',()=>{
+ const n=parseAmt($('pRate').value,'GS');
+ if(!(n>0)){$('pRate').value=fmtNum(rate(),'GS');return toast('Escribe cuántos guaraníes vale 1 dólar.')}
+ D.prefs.rate=n;save();render();toast('Tasa guardada: 1 US$ = '+fmtNum(n,'GS')+' Gs.');
+});
+$('pTheme').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.th;if(!t)return;try{localStorage.setItem(THEME_KEY,t)}catch(x){}applyTheme();render()});
+
 function go(v){
- ui.view=v;for(const s of ['home','movs','sum','accs'])$('v-'+s).hidden=s!==v;
- for(const b of $('nav').children)b.classList.toggle('on',b.dataset.go===v);
+ if(!TITLES[v])v='home';
+ ui.view=v;for(const s of Object.keys(TITLES))$('v-'+s).hidden=s!==v;
+ for(const x of $('nav').children)x.classList.toggle('on',x.dataset.go===v);
  $('vTitle').textContent=TITLES[v];$('hero').hidden=v!=='home';
+ if(v!=='home')ui.homeEdit=false;
  window.scrollTo(0,0);render();
 }
 
 /* ---------- eventos generales ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
+ if(t.id==='fClear'||t.id==='fClear2')return clearFilters();
  if(t.dataset.go)return go(t.dataset.go);
  if(t.dataset.new)return openMov(t.dataset.new);
  if(t.dataset.mov)return openMov(null,t.dataset.mov);
  if(t.dataset.quick)return openAcc(null,t.dataset.quick);
+ if(t.dataset.addacc)return openAcc();
+ if(t.dataset.edit)return openAcc(t.dataset.edit);
+ if(t.dataset.sub){ui.sub=t.dataset.sub;return render()}
  if(t.dataset.m){ui.month=shiftM(ui.month,+t.dataset.m);return render()}
  if(t.dataset.tm){ui.month=t.dataset.tm;return render()}
- if(t.dataset.f!==undefined&&t.closest('#accFilter')){ui.acc=t.dataset.f;return render()}
- if(t.dataset.acc){
-  if(ui.view==='accs')return openAcc(t.dataset.acc);
-  ui.acc=t.dataset.acc;ui.month=today().slice(0,7);return go('movs');
- }
+ if(t.dataset.ft!==undefined){ui.type=t.dataset.ft;return render()}
+ if(t.dataset.acc)return seeAcc(t.dataset.acc);
 });
+function seeAcc(id){ui.acc=id;ui.type='';ui.cur='';ui.cat='';ui.q='';$('q').value='';ui.sub='list';ui.month=today().slice(0,7);go('movs')}
+$('homeEdit').addEventListener('click',()=>{ui.homeEdit=!ui.homeEdit;render()});
+$('fAcc').addEventListener('change',e=>{ui.acc=e.target.value;render()});
+$('fCur').addEventListener('change',e=>{ui.cur=e.target.value;render()});
+$('fCat').addEventListener('change',e=>{ui.cat=e.target.value;render()});
 $('fab').addEventListener('click',()=>openMov('out'));
 $('payBtn').addEventListener('click',()=>openPay());
 $('q').addEventListener('input',e=>{ui.q=e.target.value;render()});
-$('addAcc').addEventListener('click',()=>openAcc());
 
-function formatInput(e){const n=num(e.target.value);e.target.value=n?nf.format(n):''}
-$('mAmt').addEventListener('input',e=>{formatInput(e);$('mErr').textContent='';if(M.pay)drawPayInfo()});
-$('aInit').addEventListener('input',formatInput);$('aLim').addEventListener('input',formatInput);
+// Campos de dinero: en Gs se agregan los puntos al escribir; en US$ se ordena al salir del campo.
+document.addEventListener('input',e=>{
+ const el=e.target;if(!el.classList?.contains('money'))return;
+ if(curOf(el.dataset.cur)==='GS'){const n=parseAmt(el.value,'GS');el.value=n?fmtNum(n,'GS'):''}
+ else el.value=el.value.replace(/[^\d.,]/g,'');
+});
+document.addEventListener('focusout',e=>{const el=e.target;if(el.classList?.contains('money')&&curOf(el.dataset.cur)==='USD')el.value=inputVal(parseAmt(el.value,'USD'),'USD')});
+function setMoneyInput(el,cur){cur=curOf(cur);el.dataset.cur=cur;el.inputMode=cur==='USD'?'decimal':'numeric';el.placeholder=cur==='USD'?'0.00':'0'}
+// Al cambiar de moneda un campo con monto, se mantiene el número que se ve (sin decimales en Gs).
+function recur(el,cur){cur=curOf(cur);const old=curOf(el.dataset.cur);if(old!==cur&&el.value){const n=parseAmt(el.value,old);el.value=inputVal(old==='USD'?Math.round(n/100):n*100,cur)}setMoneyInput(el,cur)}
 
 /* hojas: abrir y cerrar, con el botón Atrás de Android */
 let openSheet=null;
 function showSheet(id){if(openSheet)$(openSheet).hidden=true;else history.pushState({sheet:id},'');openSheet=id;$(id).hidden=false;document.body.style.overflow='hidden'}
 function hideSheet(fromPop){if(!openSheet)return;$(openSheet).hidden=true;openSheet=null;document.body.style.overflow='';if(!fromPop)history.back()}
-addEventListener('popstate',()=>hideSheet(true));
-for(const b of ['mClose','aClose','cClose'])$(b).addEventListener('click',()=>hideSheet());
+addEventListener('popstate',()=>{closeAsk(false);hideSheet(true)});
+for(const x of ['mClose','aClose','cClose'])$(x).addEventListener('click',()=>hideSheet());
+
+/* ---------- confirmación propia (en vez de confirm/alert) ---------- */
+let askDone=null,askFocus=null;
+function ask({title,text,ok='Borrar',danger=true}){
+ closeAsk(false);
+ $('dlgT').textContent=title??'';$('dlgX').textContent=text??'';$('dlgX').hidden=!text;
+ $('dlgOk').textContent=ok;$('dlgOk').classList.toggle('red',!!danger);
+ askFocus=document.activeElement;
+ $('dlg').hidden=false;
+ try{$('dlgNo').focus({preventScroll:true})}catch(e){}
+ return new Promise(res=>{askDone=res});
+}
+function closeAsk(v){
+ if(!askDone)return;
+ const r=askDone;askDone=null;$('dlg').hidden=true;
+ try{askFocus?.focus?.({preventScroll:true})}catch(e){}
+ r(v);
+}
+$('dlgOk').addEventListener('click',()=>closeAsk(true));
+$('dlgNo').addEventListener('click',()=>closeAsk(false));
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeAsk(false)});
+document.addEventListener('keydown',e=>{if(askDone&&e.key==='Escape'){e.preventDefault();closeAsk(false)}
+ if(askDone&&e.key==='Tab'){const f=[$('dlgNo'),$('dlgOk')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}});
 
 /* ---------- comercios recordados ---------- */
-// Lista de comercios/notas ya usados, con su última categoría. prefs.merch (desde 1.x) manda para gastos.
 function merchants(type){
  const map={};
- const ms=Object.values(D.movs).filter(m=>m.type===type&&m.desc).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0));
- for(const m of ms){const k=m.desc.toLowerCase();const x=map[k]||(map[k]={name:m.desc,cat:'',n:0,last:''});x.name=m.desc;x.cat=m.cat||x.cat;x.n++;x.last=m.date}
- if(type==='out')for(const [k,c] of Object.entries(D.prefs.merch||{})){const x=map[k]||(map[k]={name:k.replace(/^./,s=>s.toUpperCase()),n:0,last:''});x.cat=c}
+ const ms=Object.values(D.movs).filter(m=>m?.type===type&&m.desc).sort((a,b)=>String(a.date).localeCompare(String(b.date))||fin(a.created)-fin(b.created));
+ for(const m of ms){const k=m.desc.toLowerCase();const x=map[k]??(map[k]={name:m.desc,cat:'',n:0,last:''});x.name=m.desc;x.cat=m.cat||x.cat;x.n++;x.last=m.date}
+ if(type==='out')for(const [k,c] of Object.entries(obj(D.prefs.merch))){const x=map[k]??(map[k]={name:k.replace(/^./,s=>s.toUpperCase()),n:0,last:''});x.cat=c}
  return Object.values(map);
 }
-function catFor(type,desc){const k=String(desc||'').trim().toLowerCase();if(!k)return '';const x=merchants(type).find(m=>m.name.toLowerCase()===k);return x&&allCats(type).some(c=>c[0]===x.cat)?x.cat:''}
+function catFor(type,desc){const k=String(desc??'').trim().toLowerCase();if(!k)return '';const x=merchants(type).find(m=>m.name.toLowerCase()===k);return x&&allCats(type).some(c=>c[0]===x.cat)?x.cat:''}
 function drawSugg(){
  if(M.type==='tr'){$('mSugg').innerHTML='';return}
  const q=$('mDesc').value.trim().toLowerCase();
  let list=merchants(M.type);
  if(q)list=list.filter(m=>m.name.toLowerCase().includes(q)&&m.name.toLowerCase()!==q).sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||b.n-a.n);
- else list.sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last));
+ else list.sort((a,b)=>b.n-a.n||String(b.last).localeCompare(String(a.last)));
  $('mSugg').innerHTML=list.slice(0,6).map(m=>`<button class="chip" data-s="${esc(m.name)}">${m.cat?esc(catIcon(M.type,m.cat))+' ':''}${esc(m.name)}</button>`).join('');
 }
-// categorías más usadas primero (últimos 120 días)
 function catsByUse(type){
- const from=dayAgo(120),n={};for(const m of Object.values(D.movs))if(m.type===type&&m.date>=from)n[m.cat]=(n[m.cat]||0)+1;
- return allCats(type).map((c,i)=>[c,i]).sort((a,b)=>(n[b[0][0]]||0)-(n[a[0][0]]||0)||a[1]-b[1]).map(x=>x[0]);
+ const from=dayAgo(120),n={};for(const m of Object.values(D.movs))if(m?.type===type&&m.date>=from)n[m.cat]=(n[m.cat]??0)+1;
+ return allCats(type).map((c,i)=>[c,i]).sort((a,b)=>(n[b[0][0]]??0)-(n[a[0][0]]??0)||a[1]-b[1]).map(x=>x[0]);
 }
 
 /* ---------- hoja de movimiento ---------- */
-const M={type:'out',cat:'',acc:'',to:'',date:'',edit:null,pay:false};
+const M={type:'out',cat:'',acc:'',to:'',date:'',edit:null,pay:false,xManual:false};
 function openMov(type,id,opt){
- if(!accs().length){toast('Primero agrega una cuenta.');return openAcc()}
+ const list=accs();
+ if(!list.length){toast('Primero agrega una cuenta.');return openAcc()}
  const m=id?D.movs[id]:null;
- M.edit=id||null;M.type=m?.type||type||'out';M.cat=m?.cat||'';M.pay=!!opt?.pay||(!!m&&m.type==='tr'&&isCard(m.to));
- const pref=D.prefs['acc_'+(M.pay?'pay':M.type)];
- M.acc=m?.acc||(pref&&D.accounts[pref]?pref:accs()[0][0]);
- M.to=m?.to||opt?.to||'';M.date=m?.date||today();
+ if(id&&!m)return toast('Ese movimiento ya no existe.');
+ M.edit=id||null;M.type=m?.type??type??'out';M.cat=m?.cat??'';M.pay=!!opt?.pay||(!!m&&m.type==='tr'&&isCard(m.to));
+ const pr=D.prefs['acc_'+(M.pay?'pay':M.type)];
+ M.acc=m?.acc&&D.accounts[m.acc]?m.acc:(pr&&D.accounts[pr]?pr:list[0][0]);
+ M.to=m?.to??opt?.to??'';M.date=m?.date??today();
  if(M.pay&&!m){
-  if(!M.to||!isCard(M.to))M.to=(cards()[0]||[''])[0];
-  if(isCard(M.acc))M.acc=(accs().find(([,a])=>a.kind!=='card')||accs()[0])[0];
+  if(!M.to||!isCard(M.to))M.to=cards()[0]?.[0]??'';
+  if(isCard(M.acc))M.acc=(list.find(([,a])=>a?.kind!=='card')??list[0])[0];
  }
- $('mAmt').value=m?nf.format(m.amount):'';$('mDesc').value=m?.desc||'';
+ setMoneyInput($('mAmt'),accCur(M.acc));
+ $('mAmt').value=m?inputVal(m.amount,accCur(M.acc)):'';$('mDesc').value=m?.desc??'';
+ M.xManual=!!(m&&m.amountTo!==undefined);
+ setMoneyInput($('mAmt2'),accCur(M.to));
+ $('mAmt2').value=m&&m.type==='tr'?inputVal(trTo(m),accCur(m.to)):'';
  $('mTitle').textContent=M.pay?(m?'Editar pago de tarjeta':'Pagar tarjeta'):m?'Editar movimiento':'Nuevo movimiento';
  $('mDel').hidden=!m;$('mErr').textContent='';
  drawMov();showSheet('mSheet');$('mBody').scrollTop=0;
@@ -623,122 +930,172 @@ function openMov(type,id,opt){
  if(!m){try{$('mAmt').focus({preventScroll:true})}catch(x){$('mAmt').focus()}}
 }
 function openPay(card){openMov('tr',null,{pay:true,to:card})}
+const crossCur=()=>M.type==='tr'&&!!M.to&&accCur(M.to)!==accCur(M.acc);
+// lo que llega a la cuenta destino según lo escrito
+function arrives(){return crossCur()?parseAmt($('mAmt2').value,accCur(M.to)):parseAmt($('mAmt').value,accCur(M.acc))}
+function autoX(){
+ if(!crossCur())return;
+ const fc=accCur(M.acc),tc=accCur(M.to),a=parseAmt($('mAmt').value,fc);
+ if(!M.xManual)$('mAmt2').value=inputVal(conv(a,fc,tc),tc);
+ const b=parseAmt($('mAmt2').value,tc);
+ const gsv=fc==='GS'?a:b,usv=fc==='USD'?a:b;
+ $('mXNote').textContent=gsv&&usv?'Tasa usada: 1 US$ = '+fmtNum(Math.round(gsv/(usv/100)),'GS')+' Gs. Cámbialo si tu banco te dio otro monto.':'Se sugiere con 1 US$ = '+fmtNum(rate(),'GS')+' Gs.';
+}
 function drawPayInfo(){
  const box=$('mPayInfo');
  if(!M.pay||!isCard(M.to)){box.hidden=true;return}
- const bal=balances(),debt=Math.max(0,-(bal[M.to]||0)),amt=num($('mAmt').value);
- const old=M.edit?D.movs[M.edit]:null,base=debt+(old&&old.to===M.to?old.amount:0);
+ const tc=accCur(M.to),bal=balances(),debt=Math.max(0,-fin(bal[M.to])),amt=arrives();
+ const old=M.edit?D.movs[M.edit]:null,base=debt+(old&&old.to===M.to?trTo(old):0);
  const after=Math.max(0,base-amt);
  box.hidden=false;
- box.innerHTML=`<span>${amt?'Después de pagar debes':'Debes en '+esc(accName(M.to))}<br><b>${gs(amt?after:base)}</b></span>${base&&amt!==base?`<button class="chip" id="mPayAll">Pagar todo</button>`:''}`;
+ box.innerHTML=`<span>${amt?'Después de pagar debes':'Debes en '+esc(accName(M.to))}<br><b>${money(amt?after:base,tc)}</b></span>${base&&amt!==base?`<button class="chip" id="mPayAll">Pagar todo</button>`:''}`;
 }
 function drawMov(){
- for(const b of $('mTypes').children)b.classList.toggle('on',b.dataset.t===M.type);
+ for(const x of $('mTypes').children)x.classList.toggle('on',x.dataset.t===M.type);
  $('mTypes').hidden=M.pay;
  const tr=M.type==='tr';
  $('mCatBox').hidden=tr;$('mToBox').hidden=!tr;
  $('mDescL').textContent=tr?'Nota (opcional)':M.type==='in'?'¿De dónde? (opcional)':'¿Dónde? (comercio o nota)';
  $('mDesc').placeholder=tr?'Ej.: ahorro del mes':M.type==='in'?'Ej.: sueldo de diciembre':'Ej.: Superseis';
- $('mAmtL').textContent=M.pay?'¿Cuánto pagas?':'¿Cuánto?';
+ $('mAmtL').textContent=M.pay?'¿Cuánto pagas?':tr?'¿Cuánto sale?':'¿Cuánto?';
  $('mAccL').textContent=M.pay?'¿Con qué cuenta pagas?':tr?'¿De qué cuenta sale?':M.type==='in'?'¿A qué cuenta entró?':'¿De qué cuenta salió?';
  $('mToL').textContent=M.pay?'¿Qué tarjeta?':'¿A qué cuenta?';
- if(!tr){const c=catsByUse(M.type);if(!allCats(M.type).some(x=>x[0]===M.cat)&&M.cat&&!M.edit)M.cat='';
+ if(!tr){const c=catsByUse(M.type);if(M.cat&&!M.edit&&!allCats(M.type).some(x=>x[0]===M.cat))M.cat='';
   $('mCats').innerHTML=c.map(([n,i])=>`<button data-cat="${esc(n)}" class="${n===M.cat?'on':''}"><span>${esc(i)}</span>${esc(n)}</button>`).join('');}
  drawSugg();
- const list=accs(),froms=M.pay?list.filter(([id])=>!isCard(id)||id===M.acc):list;
+ const list=accs();
+ if(!D.accounts[M.acc])M.acc=list[0]?.[0]??'';
+ const froms=M.pay?list.filter(([id])=>!isCard(id)||id===M.acc):list;
  const tos=list.filter(([id])=>id!==M.acc&&(!M.pay||isCard(id)));
- if(tr&&(!M.to||M.to===M.acc||!tos.some(([id])=>id===M.to)))M.to=(tos[0]||[''])[0];
- $('mAccs').innerHTML=froms.map(([id,a])=>`<button class="chip ${id===M.acc?'on':''}" data-a="${esc(id)}">${KIND[a.kind]?.[1]||'👛'} ${esc(a.name)}</button>`).join('');
- $('mTos').innerHTML=tos.map(([id,a])=>`<button class="chip ${id===M.to?'on':''}" data-to="${esc(id)}">${KIND[a.kind]?.[1]||'👛'} ${esc(a.name)}</button>`).join('')||`<span class="note">${M.pay?'Primero agrega tu tarjeta en Cuentas.':'Necesitas al menos dos cuentas para pasar dinero.'}</span>`;
+ if(tr&&(!M.to||M.to===M.acc||!tos.some(([id])=>id===M.to)))M.to=tos[0]?.[0]??'';
+ const chip=(id,a,on,attr)=>`<button class="chip ${on?'on':''}" ${attr}="${esc(id)}">${esc(a?.icon??'👛')} ${esc(a?.name)}${curOf(a?.cur)==='USD'?' · $':''}</button>`;
+ $('mAccs').innerHTML=froms.map(([id,a])=>chip(id,a,id===M.acc,'data-a')).join('');
+ $('mTos').innerHTML=tos.map(([id,a])=>chip(id,a,id===M.to,'data-to')).join('')||`<span class="note">${M.pay?'Primero agrega tu tarjeta en Configuración.':'Necesitas al menos dos cuentas para pasar dinero.'}</span>`;
+ // moneda del monto según la cuenta elegida
+ const fc=accCur(M.acc);recur($('mAmt'),fc);$('mSym').textContent=SYM(fc);$('mSym').style.order=fc==='USD'?'-1':'0';
+ const x=crossCur();$('mX').hidden=!x;
+ if(x){const tc=accCur(M.to);if(curOf($('mAmt2').dataset.cur)!==tc){M.xManual=false;setMoneyInput($('mAmt2'),tc)}$('mXSym').textContent=SYM(tc);$('mXL').textContent='¿Cuánto llega a '+accName(M.to)+'? (en '+(tc==='USD'?'dólares':'guaraníes')+')';autoX()}
  const dk=M.date===today()?'0':M.date===dayAgo(1)?'1':'x';
- for(const b of $('mDays').children)b.classList.toggle('on',b.dataset.d===dk);
+ for(const d of $('mDays').children)d.classList.toggle('on',d.dataset.d===dk);
  $('mDate').hidden=dk!=='x';$('mDate').value=M.date;
  drawPayInfo();
 }
-$('mTypes').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(t){M.type=t;if(!M.edit){const k=D.prefs['acc_'+t];if(!allCats(t).some(c=>c[0]===M.cat))M.cat='';if(t!=='tr')M.cat=catFor(t,$('mDesc').value)||M.cat;if(k&&D.accounts[k])M.acc=k}drawMov()}});
+$('mTypes').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;M.type=t;if(!M.edit){const k=D.prefs['acc_'+t];if(!allCats(t).some(c=>c[0]===M.cat))M.cat='';if(t!=='tr')M.cat=catFor(t,$('mDesc').value)||M.cat;if(k&&D.accounts[k])M.acc=k}drawMov()});
 $('mCats').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.cat;if(c){M.cat=c;drawMov();$('mErr').textContent=''}});
 $('mAccs').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a){M.acc=a;drawMov()}});
 $('mTos').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.to;if(a){M.to=a;drawMov()}});
-$('mPayInfo').addEventListener('click',e=>{if(e.target.id!=='mPayAll')return;const bal=balances(),old=M.edit?D.movs[M.edit]:null;$('mAmt').value=nf.format(Math.max(0,-(bal[M.to]||0))+(old&&old.to===M.to?old.amount:0));$('mErr').textContent='';drawPayInfo()});
+$('mAmt').addEventListener('input',()=>{$('mErr').textContent='';autoX();if(M.pay)drawPayInfo()});
+$('mAmt2').addEventListener('input',()=>{M.xManual=!!$('mAmt2').value;$('mErr').textContent='';autoX();if(M.pay)drawPayInfo()});
+$('mPayInfo').addEventListener('click',e=>{
+ if(e.target.id!=='mPayAll')return;
+ const tc=accCur(M.to),fc=accCur(M.acc),bal=balances(),old=M.edit?D.movs[M.edit]:null;
+ const debt=Math.max(0,-fin(bal[M.to]))+(old&&old.to===M.to?trTo(old):0);
+ if(fc===tc)$('mAmt').value=inputVal(debt,fc);
+ else{$('mAmt2').value=inputVal(debt,tc);M.xManual=true;$('mAmt').value=inputVal(conv(debt,tc,fc),fc);autoX()}
+ $('mErr').textContent='';drawPayInfo();
+});
 $('mDesc').addEventListener('input',()=>{const c=catFor(M.type,$('mDesc').value);if(c&&c!==M.cat){M.cat=c;drawMov()}else drawSugg()});
 $('mSugg').addEventListener('click',e=>{const s=e.target.closest('button')?.dataset.s;if(s===undefined)return;$('mDesc').value=s;const c=catFor(M.type,s);if(c)M.cat=c;$('mDesc').blur();$('mErr').textContent='';drawMov()});
 $('mDays').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;if(d==='x'){$('mDate').hidden=false;try{$('mDate').showPicker()}catch(x){$('mDate').focus()}}else{M.date=dayAgo(+d);drawMov()}});
-$('mDate').addEventListener('change',e=>{if(e.target.value){M.date=e.target.value;drawMov()}});
+$('mDate').addEventListener('change',e=>{if(DATE.test(e.target.value)){M.date=e.target.value;drawMov()}});
 function mErr(t){$('mErr').textContent=t;$('mBody').scrollTo({top:0,behavior:'smooth'})}
 function saveMov(){
- const amount=num($('mAmt').value);
+ if(!D.accounts[M.acc])return mErr('Elige una cuenta.');
+ const fc=accCur(M.acc),amount=parseAmt($('mAmt').value,fc);
  if(!amount)return mErr('Escribe cuánto fue.');
  if(M.type!=='tr'&&!M.cat)return mErr('Elige en qué fue (la categoría).');
- if(M.type==='tr'&&(!M.to||M.to===M.acc))return mErr(M.pay?'Elige qué tarjeta pagas.':'Elige a qué cuenta pasa el dinero.');
+ if(M.type==='tr'&&(!M.to||M.to===M.acc||!D.accounts[M.to]))return mErr(M.pay?'Elige qué tarjeta pagas.':'Elige a qué cuenta pasa el dinero.');
  const old=M.edit?D.movs[M.edit]:null;
- const m={date:M.date||today(),type:M.type,acc:M.acc,amount,desc:$('mDesc').value.trim(),created:old?.created||Date.now()};
- if(M.type==='tr')m.to=M.to;else m.cat=M.cat;
+ const m={date:DATE.test(M.date)?M.date:today(),type:M.type,acc:M.acc,amount,desc:$('mDesc').value.trim(),created:old?.created??Date.now()};
+ if(M.type==='tr'){
+  m.to=M.to;
+  if(crossCur()){const a2=parseAmt($('mAmt2').value,accCur(M.to));if(!a2)return mErr('Escribe cuánto llega a la otra cuenta.');m.amountTo=a2}
+ }else m.cat=M.cat;
  D.movs[M.edit||newId()]=m;D.prefs['acc_'+(M.pay?'pay':M.type)]=M.acc;
- if(m.type==='out'&&m.desc){(D.prefs.merch||(D.prefs.merch={}))[m.desc.toLowerCase()]=m.cat}
+ if(m.type==='out'&&m.desc){(D.prefs.merch??(D.prefs.merch={}))[m.desc.toLowerCase()]=m.cat}
  save();
  $('mAmt').blur();$('mDesc').blur();hideSheet();render();
- if(M.pay){const a=D.accounts[M.to],bal=balances()[M.to]||0;toast('Pago guardado. '+(bal<0?'Ahora debes '+gs(-bal):'Tarjeta sin deuda')+(a?.limit?' · disponible '+gs(a.limit+bal):'')+'.')}
- else toast(old?'Cambios guardados.':(M.type==='in'?'Ingreso':M.type==='out'?'Gasto':'Movimiento')+' de '+gs(amount)+' guardado.');
+ if(M.pay){const a=D.accounts[M.to],tc=accCur(M.to),bal=fin(balances()[M.to]);toast('Pago guardado. '+(bal<0?'Ahora debes '+money(-bal,tc):'Tarjeta sin deuda')+(a?.limit?' · disponible '+money(a.limit+bal,tc):'')+'.')}
+ else toast(old?'Cambios guardados. Saldos recalculados.':({in:'Ingreso de ',out:'Gasto de ',tr:'Transferencia de '}[M.type]??'')+money(amount,fc)+(M.type==='tr'?' guardada.':' guardado.'));
 }
 $('mSave').addEventListener('click',saveMov);$('mSaveTop').addEventListener('click',saveMov);
-$('mDel').addEventListener('click',()=>{
+$('mDel').addEventListener('click',async()=>{
  const id=M.edit,m=D.movs[id];if(!m)return;
+ const ok=await ask({title:'¿Borrar este movimiento?',text:(m.type==='tr'?'Pasaste dinero':m.cat)+' de '+money(m.amount,movCur(m))+' ('+dayLabel(m.date).toLowerCase()+'). Los saldos se recalculan solos.'});
+ if(!ok||!D.movs[id])return;
  delete D.movs[id];save();hideSheet();render();
  toast('Movimiento borrado.',()=>{D.movs[id]=m;save();render()});
 });
 
 /* ---------- hoja de cuenta ---------- */
-let A={edit:null,kind:'cash'};
+let A={edit:null,kind:'cash',cur:'GS',color:KCOLOR.cash,icon:'💵',touched:false};
+const hasMovs=id=>Object.values(D.movs).some(m=>m?.acc===id||m?.to===id);
 function openAcc(id,kind){
  const a=id?D.accounts[id]:null;
- A={edit:id||null,kind:a?.kind||kind||'cash'};
+ if(id&&!a)return toast('Esa cuenta ya no existe.');
+ const k=a?.kind??(KIND[kind]?kind:'cash');
+ A={edit:id||null,kind:k,cur:curOf(a?.cur??pref()),color:a?.color??KCOLOR[k],icon:a?.icon??KIND[k][1],touched:!!a};
  $('aTitle').textContent=a?'Editar cuenta':'Nueva cuenta';
- $('aName').value=a?.name||(kind==='cash'&&!accs().some(([,x])=>x.kind==='cash')?'Efectivo':'');
- $('aInit').value=a?.initial?nf.format(Math.abs(a.initial)):'';
- $('aLim').value=a?.limit?nf.format(a.limit):'';
- if(a?.kind==='card'&&a.limit){const av=a.limit+(balances()[id]||0);$('aInit').value=av>0?nf.format(av):''}
- $('aDel').hidden=!a;$('aErr').textContent='';$('aPay').hidden=!(a?.kind==='card');
- delete $('aDel').dataset.sure;$('aDel').textContent='Eliminar esta cuenta';
+ $('aName').value=a?.name??(k==='cash'&&!accs().some(([,x])=>x?.kind==='cash')?'Efectivo':'');
+ for(const el of [$('aInit'),$('aLim')])setMoneyInput(el,A.cur);
+ $('aInit').value=a?.initial?inputVal(Math.abs(a.initial),A.cur):'';
+ $('aLim').value=a?.limit?inputVal(a.limit,A.cur):'';
+ if(a?.kind==='card'&&a.limit){const av=a.limit+fin(balances()[id]);$('aInit').value=av>0?inputVal(av,A.cur):''}
+ $('aDel').hidden=!a;$('aErr').textContent='';$('aPay').hidden=!(a?.kind==='card');$('aSee').hidden=!a;
  drawAcc();showSheet('aSheet');
 }
 function drawAcc(){
- for(const b of $('aKinds').children)b.classList.toggle('on',b.dataset.k===A.kind);
+ for(const x of $('aKinds').children)x.classList.toggle('on',x.dataset.k===A.kind);
+ const lock=!!A.edit&&hasMovs(A.edit);
+ for(const x of $('aCur').children){x.classList.toggle('on',x.dataset.c===A.cur);x.disabled=lock&&x.dataset.c!==A.cur}
+ $('aCurNote').hidden=!lock;
+ for(const el of [$('aInit'),$('aLim')])recur(el,A.cur);
  const card=A.kind==='card';
  $('aLimBox').hidden=!card;
  $('aInitL').textContent=card?'¿Cuánto tienes disponible hoy?':'¿Cuánto tiene hoy?';
  $('aInitNote').textContent=card?'Los dos montos aparecen en la app de tu banco. Con eso la app calcula lo que debes. Cada compra baja tu disponible; para pagarla usa "💳 Pagar tarjeta" en Inicio.':A.edit?'Este es el saldo con el que empezó la cuenta en la app. Si lo cambias, se recalcula todo.':'Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.';
+ $('aColors').innerHTML=COLORS.map(c=>`<button class="${c===A.color?'on':''}" data-col="${c}" style="background:${c}" aria-label="Color"></button>`).join('');
+ const icons=AICONS.includes(A.icon)?AICONS:[A.icon,...AICONS];
+ $('aIcons').innerHTML=icons.map(i=>`<button class="chip ${i===A.icon?'on':''}" data-ic="${esc(i)}">${esc(i)}</button>`).join('');
 }
-$('aKinds').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k){A.kind=k;if(!$('aName').value&&k==='cash')$('aName').value='Efectivo';drawAcc()}});
-$('aPay').addEventListener('click',()=>{const id=A.edit;openPay(id)});
+$('aKinds').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;A.kind=k;if(!A.touched){A.icon=KIND[k][1];A.color=KCOLOR[k]}if(!$('aName').value&&k==='cash')$('aName').value='Efectivo';drawAcc()});
+$('aCur').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||x.disabled)return;A.cur=curOf(x.dataset.c);drawAcc()});
+$('aColors').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.col;if(c){A.color=c;A.touched=true;drawAcc()}});
+$('aIcons').addEventListener('click',e=>{const i=e.target.closest('button')?.dataset.ic;if(i){A.icon=i;A.touched=true;drawAcc()}});
+$('aPay').addEventListener('click',()=>openPay(A.edit));
+$('aSee').addEventListener('click',()=>{const id=A.edit;hideSheet();seeAcc(id)});
 $('aSave').addEventListener('click',()=>{
  const name=$('aName').value.trim();if(!name)return $('aErr').textContent='Ponle un nombre a la cuenta.';
  const old=A.edit?D.accounts[A.edit]:null;
- const acc={...(old||{}),name,kind:A.kind,initial:num($('aInit').value),created:old?.created||Date.now()};
+ if(old&&curOf(old.cur)!==A.cur&&hasMovs(A.edit))return $('aErr').textContent='La moneda no se puede cambiar: la cuenta ya tiene movimientos.';
+ const acc={...(old??{}),name,kind:A.kind,cur:A.cur,color:A.color,icon:A.icon,initial:parseAmt($('aInit').value,A.cur),created:old?.created??Date.now()};
  delete acc.limit;
  if(A.kind==='card'){
-  const lim=num($('aLim').value),av=num($('aInit').value);
+  const lim=parseAmt($('aLim').value,A.cur),av=parseAmt($('aInit').value,A.cur);
   if(!lim)return $('aErr').textContent='Escribe el límite total de la tarjeta.';
   if(av>lim)return $('aErr').textContent='El disponible no puede ser mayor que el límite.';
   acc.limit=lim;
   const want=av-lim; // saldo de hoy (negativo = deuda)
-  acc.initial=old?(old.initial||0)+(want-(balances()[A.edit]||0)):want;
+  acc.initial=old?fin(old.initial)+(want-fin(balances()[A.edit])):want;
  }
  D.accounts[A.edit||newId()]=acc;
  save();hideSheet();render();toast(old?'Cuenta actualizada.':'Cuenta "'+name+'" agregada.');
 });
-$('aDel').addEventListener('click',()=>{
+$('aDel').addEventListener('click',async()=>{
  const id=A.edit,a=D.accounts[id];if(!a)return;
- const ms=Object.entries(D.movs).filter(([,m])=>m.acc===id||m.to===id);
- if(ms.length&&!$('aDel').dataset.sure){$('aDel').dataset.sure='1';$('aDel').textContent=`Toca otra vez para borrarla con sus ${ms.length} movimiento(s)`;return}
- delete $('aDel').dataset.sure;$('aDel').textContent='Eliminar esta cuenta';
- for(const [mid] of ms)delete D.movs[mid];delete D.accounts[id];save();hideSheet();render();
+ const ms=Object.entries(D.movs).filter(([,m])=>m?.acc===id||m?.to===id);
+ const ok=await ask({title:'¿Eliminar "'+a.name+'"?',text:ms.length?'También se borrarán sus '+ms.length+' movimiento'+(ms.length===1?'':'s')+' (incluidas las transferencias con otras cuentas).':'La cuenta no tiene movimientos.',ok:'Eliminar'});
+ if(!ok||!D.accounts[id])return;
+ for(const [mid] of ms)delete D.movs[mid];delete D.accounts[id];
+ if(ui.acc===id)ui.acc='';
+ save();hideSheet();render();
  toast('Cuenta eliminada.',()=>{D.accounts[id]=a;for(const [mid,m] of ms)D.movs[mid]=m;save();render()});
 });
 
 /* ---------- categorías ---------- */
 const C={type:'out',icon:'🏷️'};
 $('addCat').addEventListener('click',()=>{C.type='out';C.icon='🏷️';$('cName').value='';$('cErr').textContent='';drawCat();showSheet('cSheet')});
-function drawCat(){for(const b of $('cTypes').children)b.classList.toggle('on',b.dataset.t===C.type);
+function drawCat(){for(const x of $('cTypes').children)x.classList.toggle('on',x.dataset.t===C.type);
  $('cIcons').innerHTML=ICONS.map(i=>`<button class="chip ${i===C.icon?'on':''}" data-i="${i}" style="font-size:22px">${i}</button>`).join('')}
 $('cTypes').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(t){C.type=t;drawCat()}});
 $('cIcons').addEventListener('click',e=>{const i=e.target.closest('button')?.dataset.i;if(i){C.icon=i;drawCat()}});
@@ -751,7 +1108,7 @@ $('cSave').addEventListener('click',()=>{
 /* ---------- copias de seguridad ---------- */
 async function giveFile(name,text,type){
  const f=new File([text],name,{type});
- try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e.name==='AbortError')return false}
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e?.name==='AbortError')return false}
  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true;
 }
 async function doBackup(){
@@ -762,32 +1119,36 @@ $('backup').addEventListener('click',doBackup);$('bkNow').addEventListener('clic
 $('bkLater').addEventListener('click',()=>{D.prefs.bkSnooze=Date.now()+3*DAY;save();drawBackup()});
 $('restore').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;
- try{
-  const d=JSON.parse(await f.text());
-  if(d.app!=='miscuentas'||typeof d.accounts!=='object')throw 0;
-  const prev=D;
-  D=clean(d);D.prefs.lastBackup=Date.now();migrate();save();render();
-  toast(`Copia recuperada: ${Object.keys(D.accounts).length} cuentas y ${Object.keys(D.movs).length} movimientos.`,()=>{D=prev;save();render()});
- }catch(x){toast('Ese archivo no es una copia de Mis cuentas.')}
+ const f=e.target.files?.[0];e.target.value='';if(!f)return;
+ let d;
+ try{d=JSON.parse(await f.text());if(d?.app!=='miscuentas'||!d.accounts||typeof d.accounts!=='object')throw 0}
+ catch(x){return toast('Ese archivo no es una copia de Mis cuentas.')}
+ const na=Object.keys(obj(d.accounts)).length,nm=Object.keys(obj(d.movs)).length;
+ const ok=await ask({title:'¿Recuperar esta copia?',text:`Tiene ${na} cuenta${na===1?'':'s'} y ${nm} movimiento${nm===1?'':'s'}. Reemplaza lo que hay ahora en este celular.`,ok:'Recuperar',danger:false});
+ if(!ok)return;
+ const prev=D;
+ D=clean(d);D.prefs.lastBackup=Date.now();migrate();save();render();
+ toast(`Copia recuperada: ${Object.keys(D.accounts).length} cuentas y ${Object.keys(D.movs).length} movimientos.`,()=>{D=prev;save();render()});
 });
 $('csv').addEventListener('click',()=>{
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const T={in:'Ingreso',out:'Gasto',tr:'Pasar dinero'};
- const rows=Object.values(D.movs).sort((a,b)=>a.date.localeCompare(b.date));
- const csv='\ufeff'+['Fecha;Tipo;Cuenta;A la cuenta;Categoría;Nota;Monto'].concat(rows.map(m=>[m.date,m.type==='tr'&&isCard(m.to)?'Pago de tarjeta':T[m.type],accName(m.acc),m.to?accName(m.to):'',m.cat||'',m.desc||'',m.type==='out'?-m.amount:m.amount].map(q).join(';'))).join('\r\n');
+ const num=(v,c)=>curOf(c)==='USD'?(v/100).toFixed(2).replace('.',','):String(v);
+ const rows=Object.values(D.movs).filter(Boolean).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const csv='\ufeff'+['Fecha;Tipo;Cuenta;Moneda;Monto;A la cuenta;Monto que llegó;Moneda destino;Categoría;Nota'].concat(rows.map(m=>{
+  const c=movCur(m),tr=m.type==='tr';
+  return [m.date,tr&&isCard(m.to)?'Pago de tarjeta':TLABEL[m.type],accName(m.acc),c,num(m.type==='out'?-m.amount:m.amount,c),tr?accName(m.to):'',tr?num(trTo(m),accCur(m.to)):'',tr?accCur(m.to):'',m.cat??'',m.desc??''].map(q).join(';')})).join('\r\n');
  giveFile('mis-cuentas-'+today()+'.csv',csv,'text/csv');
 });
 
 /* ---------- aviso corto ---------- */
 let tt;
 function toast(msg,undo){
- $('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('tUndo').onclick=()=>{undo();$('toast').hidden=true};
- $('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,undo?7000:Math.max(3000,msg.length*60));
+ $('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('tUndo').onclick=()=>{undo?.();$('toast').hidden=true};
+ $('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?7000:Math.max(3000,String(msg).length*60));
 }
 
 /* ---------- instalar y funcionar sin internet ---------- */
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const standalone=window.matchMedia?.('(display-mode: standalone)')?.matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let deferred=null;
 if(!standalone&&!D.prefs.hideInstall){
@@ -808,13 +1169,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  }).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(!had||reloading)return;reloading=true;
-  const go=()=>location.reload();
-  if(openSheet){toast('Hay una versión nueva. Se aplicará al cerrar esta pantalla.');const t=setInterval(()=>{if(!openSheet){clearInterval(t);go()}},1000)}else go();
+  const reload=()=>location.reload();
+  if(openSheet||askDone){toast('Hay una versión nueva. Se aplicará al cerrar esta pantalla.');const t=setInterval(()=>{if(!openSheet&&!askDone){clearInterval(t);reload()}},1000)}else reload();
  });
 }
-// Enlaces viejos del atajo del Wallet (?wallet=...): se limpian sin hacer nada.
 if(location.search)history.replaceState(null,'',location.pathname);
 
+applyTheme();
 render();
 }
 </script>
