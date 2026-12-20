@@ -1,7 +1,7 @@
 {
   "name": "Mis cuentas",
   "short_name": "Mis cuentas",
-  "description": "Registra tus ingresos y gastos en guaraníes, por cuenta bancaria y efectivo.",
+  "description": "Registra tus ingresos y gastos en guaraníes y dólares, por cuenta bancaria, tarjeta y efectivo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
