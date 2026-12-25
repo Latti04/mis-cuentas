@@ -311,7 +311,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <div class="seg" id="movSeg"><button data-sub="list" class="on">Lista</button><button data-sub="sum">Resumen del mes</button></div>
  <div class="mnav"><button data-m="-1" aria-label="Mes anterior">‹</button><b class="mlabel"></b><button data-m="1" aria-label="Mes siguiente">›</button></div>
  <div id="movListView">
-  <input class="search" id="q" type="search" placeholder="🔍  Buscar nota, categoría o monto" autocomplete="off">
+  <input class="search" id="q" enterkeyhint="search" type="search" placeholder="🔍  Buscar nota, categoría o monto" autocomplete="off">
   <div class="chips" id="typeFilter" style="padding-top:8px"></div>
   <div class="fsel">
    <select id="fAcc" aria-label="Filtrar por cuenta"></select>
@@ -356,7 +356,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   </div>
   <div>
    <div class="fl">Tasa de cambio de referencia</div>
-   <div class="ratebox"><span>1 US$ =</span><input class="inp money" data-cur="GS" id="pRate" inputmode="numeric" autocomplete="off" aria-label="Guaraníes por dólar"><span>Gs</span></div>
+   <div class="ratebox"><span>1 US$ =</span><input class="inp money" data-cur="GS" id="pRate" enterkeyhint="done" inputmode="numeric" autocomplete="off" aria-label="Guaraníes por dólar"><span>Gs</span></div>
    <p class="note" style="margin:8px 2px 0">Se usa solo para sumar cuentas en distintas monedas y para sugerir el monto al pasar dinero entre guaraníes y dólares. Tus saldos no cambian.</p>
   </div>
  </div>
@@ -411,7 +411,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   <div id="mToBox"><div class="fl" id="mToL">¿A qué cuenta?</div><div class="wrapchips" id="mTos"></div>
    <div class="xbox glass" id="mX" hidden>
     <label class="fl" for="mAmt2" id="mXL" style="display:block;margin:0 0 8px">¿Cuánto llega?</label>
-    <div class="xin"><span id="mXSym">Gs</span><input class="inp money" data-cur="GS" id="mAmt2" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <div class="xin"><span id="mXSym">Gs</span><input class="inp money" data-cur="GS" id="mAmt2" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="0"></div>
     <p class="note" id="mXNote" style="margin:8px 2px 0"></p>
    </div>
   </div>
@@ -430,14 +430,14 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   <div class="fl" style="margin-top:0">¿Qué tipo de cuenta es?</div>
   <div class="kinds" id="aKinds"><button data-k="cash"><span>💵</span>Efectivo</button><button data-k="bank"><span>🏦</span>Banco</button><button data-k="card"><span>💳</span>Tarjeta de crédito</button><button data-k="other"><span>👛</span>Billetera u otra</button></div>
   <div class="fl">Nombre</div>
-  <input class="inp" id="aName" placeholder="Ej.: Itaú, Ueno, Billetera" autocomplete="off">
+  <input class="inp" id="aName" enterkeyhint="done" placeholder="Ej.: Itaú, Ueno, Billetera" autocomplete="off">
   <div class="fl">Moneda</div>
   <div class="seg" id="aCur" style="margin-bottom:0"><button data-c="GS">Guaraníes (Gs)</button><button data-c="USD">Dólares ($)</button></div>
   <p class="note" id="aCurNote" hidden style="margin:6px 4px 0">La moneda no se puede cambiar porque la cuenta ya tiene movimientos.</p>
   <div id="aLimBox"><div class="fl">Límite total de la tarjeta</div>
-  <input class="inp money" data-cur="GS" id="aLim" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+  <input class="inp money" data-cur="GS" id="aLim" enterkeyhint="next" inputmode="numeric" placeholder="0" autocomplete="off"></div>
   <div class="fl" id="aInitL">¿Cuánto tiene hoy?</div>
-  <input class="inp money" data-cur="GS" id="aInit" inputmode="numeric" placeholder="0" autocomplete="off">
+  <input class="inp money" data-cur="GS" id="aInit" enterkeyhint="done" inputmode="numeric" placeholder="0" autocomplete="off">
   <p class="note" id="aInitNote">Escribe el saldo que tiene ahora. Desde aquí la app suma y resta sola.</p>
   <div class="fl">Color</div>
   <div class="swatches" id="aColors"></div>
@@ -458,7 +458,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
   <div class="fl" style="margin-top:0">¿Para qué es?</div>
   <div class="wrapchips" id="cTypes"><button class="chip on" data-t="out">Gastos</button><button class="chip" data-t="in">Ingresos</button></div>
   <div class="fl">Nombre</div>
-  <input class="inp" id="cName" placeholder="Ej.: Mascotas" autocomplete="off">
+  <input class="inp" id="cName" enterkeyhint="done" placeholder="Ej.: Mascotas" autocomplete="off">
   <div class="fl">Ícono</div>
   <div class="wrapchips" id="cIcons"></div>
  </div>
@@ -474,7 +474,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 
 <script>
 {
-const VERSION='3.1';
+const VERSION='3.1.1';
 const SCHEMA=4;
 const DEF_RATE=6000; // Gs por 1 US$ (solo referencia; se cambia en Configuración)
 const $=i=>document.getElementById(i);
@@ -912,6 +912,16 @@ document.addEventListener('input',e=>{
  else el.value=el.value.replace(/[^\d.,]/g,'');
 });
 document.addEventListener('focusout',e=>{const el=e.target;if(el.classList?.contains('money')&&curOf(el.dataset.cur)==='USD')el.value=inputVal(parseAmt(el.value,'USD'),'USD')});
+// Botón azul del teclado (Enter): "next" pasa al siguiente campo visible de la hoja; el resto cierra el teclado.
+// Nunca guarda: así se puede revisar categoría, cuenta y fecha antes de tocar Guardar.
+document.addEventListener('keydown',e=>{
+ const el=e.target;
+ if(e.key!=='Enter'||e.isComposing||!el.matches?.('input[enterkeyhint]'))return;
+ e.preventDefault();
+ const all=[...(el.closest('.sheet')?.querySelectorAll('input[enterkeyhint]')??[])].filter(x=>x.offsetParent);
+ const next=el.enterKeyHint==='next'?all[all.indexOf(el)+1]:null;
+ if(next)next.focus();else el.blur();
+});
 function setMoneyInput(el,cur){cur=curOf(cur);el.dataset.cur=cur;el.inputMode=cur==='USD'?'decimal':'numeric';el.placeholder=cur==='USD'?'0.00':'0'}
 // Al cambiar de moneda un campo con monto, se mantiene el número que se ve (sin decimales en Gs).
 function recur(el,cur){cur=curOf(cur);const old=curOf(el.dataset.cur);if(old!==cur&&el.value){const n=parseAmt(el.value,old);el.value=inputVal(old==='USD'?Math.round(n/100):n*100,cur)}setMoneyInput(el,cur)}
