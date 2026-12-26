@@ -84,7 +84,7 @@ h2:first-child{margin-top:4px}
 .qa .o b,.qa .i b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1}
 .qa .o b{background:var(--o-soft)}.qa .i b{background:var(--i-soft)}
 .qa .t{font-size:15px;min-height:50px;font-weight:500}
-.qa.one .t{grid-column:1/-1}
+.qa.one .t,.qa .t.w{grid-column:1/-1}
 .list{border-radius:22px;overflow:hidden}
 .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--hair);width:100%;text-align:left;min-height:62px}
 .row:last-child{border-bottom:0}
@@ -241,6 +241,29 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 .cinfo hr{border:0;border-top:1px solid var(--hair);margin:6px 0}
 .cinfo .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cinfo .acts .btn{flex:1 1 auto;white-space:nowrap}
+/* 3.2: calculadora de efectivo */
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 6px 8px;font-size:15px;color:var(--mute)}
+.kh:first-child{margin-top:0}
+.kh b{color:var(--ink);font-size:17px;font-weight:600}
+.kh span b{font-variant-numeric:tabular-nums}
+.krow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--hair);min-height:62px;scroll-margin:10px}
+.krow:last-child{border-bottom:0}
+.krow .rt b{font-size:17px;font-variant-numeric:tabular-nums}
+.krow .rt small{white-space:normal;font-variant-numeric:tabular-nums}
+.krow .rt small span{display:inline-block}
+.krow.has{background:var(--soft)}
+.krow.has .rt small{color:var(--ink)}
+.kstep{flex:none;display:flex;align-items:center;border-radius:99px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--shine)}
+.kstep button{width:42px;height:44px;font-size:24px;line-height:1;color:var(--acc);border-radius:99px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.kstep button:active{background:var(--track)}
+.kstep button:disabled{opacity:.35}
+.kstep input{width:54px;height:44px;border:0;background:none;text-align:center;font-size:18px;font-weight:600;padding:0;font-variant-numeric:tabular-nums;border-radius:8px}
+.kfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kfoot .big{margin:0;font-size:clamp(26px,8.4vw,36px)}
+.kfoot .btn{flex:none}
+.kdiff{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.kdiff.i,.cinfo .ln b.i{color:var(--in)}.kdiff.o,.cinfo .ln b.o{color:var(--out)}
+#kSheet.kb .sf{padding-bottom:10px}
 /* aviso de confirmación propio (nunca confirm ni alert) */
 .modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.38);animation:fade .18s ease}
 .mbox{width:100%;max-width:380px;border-radius:26px;padding:20px 18px 14px;background:var(--glass-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);box-shadow:0 20px 50px rgba(0,0,0,.35),var(--shine);text-align:center}
@@ -297,6 +320,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
    <button class="i" data-new="in"><b>+</b>Ingreso</button>
    <button class="t" data-new="tr">⇄ Pasar dinero</button>
    <button class="t" id="payBtn" hidden>💳 Pagar tarjeta</button>
+   <button class="t w" data-calc="1">🧮 Calculadora de efectivo</button>
   </div>
   <div class="h2row"><h2>Tus cuentas</h2><div class="acts"><button class="link" id="homeEdit">Editar</button><button class="link" data-addacc="1">+ Agregar</button></div></div>
   <div class="list" id="homeAccs"></div>
@@ -347,6 +371,9 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <div class="h2row" style="margin-top:4px"><h2>Cuentas, tarjetas y efectivo</h2></div>
  <div class="list" id="accList"></div>
  <button class="btn" data-addacc="1" style="margin-top:12px">+ Agregar cuenta</button>
+
+ <h2>Herramientas</h2>
+ <button class="btn sec" data-calc="1">🧮 Calculadora de efectivo</button>
 
  <h2>Moneda y tasa de cambio</h2>
  <div class="card stack">
@@ -465,6 +492,25 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <div class="sf"><div class="wrap"><div class="err" id="cErr"></div><button class="btn" id="cSave">Agregar</button></div></div>
 </div>
 
+<!-- Hoja: calculadora de efectivo -->
+<div class="sheet" id="kSheet" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle">
+ <div class="sh"><button class="cx" id="kClose">Cerrar</button><b id="kTitle">Calculadora de efectivo</b><button class="ok" id="kClear">Limpiar</button></div>
+ <div class="sb" id="kBody">
+  <div class="kh"><b>Billetes</b><span>Subtotal <b id="kSubB">0 Gs</b></span></div>
+  <div class="list" id="kBills"></div>
+  <div class="kh"><b>Monedas</b><span>Subtotal <b id="kSubM">0 Gs</b></span></div>
+  <div class="list" id="kCoins"></div>
+  <div class="kh"><b>Comparar con la app</b></div>
+  <div class="wrapchips" id="kAccs" style="margin-bottom:10px"></div>
+  <div class="card cinfo" id="kCmp" style="margin-top:0"></div>
+  <p class="note" style="margin:12px 4px 0">El conteo queda guardado en este celular hasta que toques Limpiar. Contar no cambia tus cuentas ni tus movimientos.</p>
+ </div>
+ <div class="sf"><div class="wrap"><div class="kfoot">
+  <div><div class="lbl">Total contado</div><div class="big" id="kTotal">0 Gs</div><div class="kdiff" id="kDiff"></div></div>
+  <button class="btn sm" id="kNext" hidden>Siguiente</button>
+ </div></div></div>
+</div>
+
 <!-- Confirmación propia -->
 <div class="modal" id="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgX">
  <div class="mbox"><b id="dlgT"></b><p id="dlgX"></p><div class="mact"><button class="btn sec" id="dlgNo">Cancelar</button><button class="btn red" id="dlgOk">Borrar</button></div></div>
@@ -474,7 +520,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 
 <script>
 {
-const VERSION='3.1.1';
+const VERSION='3.2';
 const SCHEMA=4;
 const DEF_RATE=6000; // Gs por 1 US$ (solo referencia; se cambia en Configuración)
 const $=i=>document.getElementById(i);
@@ -931,7 +977,7 @@ let openSheet=null;
 function showSheet(id){if(openSheet)$(openSheet).hidden=true;else history.pushState({sheet:id},'');openSheet=id;$(id).hidden=false;document.body.style.overflow='hidden'}
 function hideSheet(fromPop){if(!openSheet)return;$(openSheet).hidden=true;openSheet=null;document.body.style.overflow='';if(!fromPop)history.back()}
 addEventListener('popstate',()=>{closeAsk(false);hideSheet(true)});
-for(const x of ['mClose','aClose','cClose'])$(x).addEventListener('click',()=>hideSheet());
+for(const x of ['mClose','aClose','cClose','kClose'])$(x).addEventListener('click',()=>hideSheet());
 
 /* ---------- confirmación propia (en vez de confirm/alert) ---------- */
 let askDone=null,askFocus=null;
@@ -1199,6 +1245,91 @@ $('cSave').addEventListener('click',()=>{
  if(allCats(C.type).some(c=>c[0].toLowerCase()===name.toLowerCase()))return $('cErr').textContent='Esa categoría ya existe.';
  D.cats[newId()]={name,type:C.type,icon:C.icon};save();hideSheet();render();toast('Categoría "'+name+'" agregada.');
 });
+
+/* ---------- calculadora de efectivo (arqueo) ----------
+ El conteo vive en su propia clave: nunca escribe en D (cuentas y movimientos) ni entra en las copias. */
+const CALC_KEY='miscuentas.arqueo.v1';
+const BILLS=[100000,50000,20000,10000,5000,2000],COINS=[1000,500,100,50],DENOMS=[...BILLS,...COINS];
+const KMAX=9999; // cantidad máxima por denominación
+const qty=x=>Math.min(KMAX,Math.max(0,Math.trunc(fin(x))));
+const K={n:{},acc:''};
+try{const s=obj(JSON.parse(localStorage.getItem(CALC_KEY)||'{}'));for(const d of DENOMS)K.n[d]=qty(obj(s.n)[d]);K.acc=String(s.acc??'')}
+catch(e){for(const d of DENOMS)K.n[d]=0}
+function saveCalc(){try{localStorage.setItem(CALC_KEY,JSON.stringify(K))}catch(e){}}
+const kInp=d=>$('k'+d);
+const kInputs=DENOMS.map((d,i)=>{
+ const kind=BILLS.includes(d)?'billetes':'monedas',g=fmtNum(d,'GS');
+ $(kind==='billetes'?'kBills':'kCoins').insertAdjacentHTML('beforeend',`<div class="krow" data-d="${d}"><span class="rt"><b>${g} Gs</b><small></small></span><span class="kstep"><button data-k="-1" aria-label="Quitar uno de ${g}">−</button><input id="k${d}" inputmode="numeric" pattern="[0-9]*" enterkeyhint="${i<DENOMS.length-1?'next':'done'}" autocomplete="off" placeholder="0" aria-label="Cantidad de ${kind} de ${g} guaraníes"><button data-k="1" aria-label="Agregar uno de ${g}">+</button></span></div>`);
+ return kInp(d);
+});
+// Solo efectivo en guaraníes: la elegida o, si no hay, la primera que se creó.
+const cashAccs=()=>accs().filter(([,a])=>a?.kind==='cash'&&curOf(a.cur)==='GS');
+const sumOf=list=>list.reduce((t,d)=>t+d*K.n[d],0);
+function drawCalc(){
+ for(const d of DENOMS){
+  const n=K.n[d],row=kInp(d).closest('.krow');
+  row.classList.toggle('has',n>0);
+  row.querySelector('small').innerHTML=`<span>${fmtNum(n,'GS')} × ${fmtNum(d,'GS')}</span> <span>= ${money(n*d,'GS')}</span>`;
+  row.querySelector('[data-k="-1"]').disabled=n<=0;
+  row.querySelector('[data-k="1"]').disabled=n>=KMAX;
+ }
+ const sb=sumOf(BILLS),sm=sumOf(COINS),tot=sb+sm;
+ $('kSubB').textContent=money(sb,'GS');$('kSubM').textContent=money(sm,'GS');$('kTotal').textContent=money(tot,'GS');
+ const list=cashAccs(),id=list.some(([x])=>x===K.acc)?K.acc:list[0]?.[0]??'';
+ $('kAccs').hidden=list.length<2;
+ $('kAccs').innerHTML=list.map(([x,a])=>`<button class="chip ${x===id?'on':''}" data-a="${esc(x)}">${esc(a.icon)} ${esc(a.name)}</button>`).join('');
+ const cmp=$('kCmp'),foot=$('kDiff');
+ if(!id){
+  cmp.innerHTML='<div class="note">Agrega una cuenta de tipo Efectivo en guaraníes para comparar lo que contaste con su saldo.</div>';
+  foot.textContent='';foot.className='kdiff';return;
+ }
+ const bal=fin(balances()[id]),diff=tot-bal,cls=diff>0?'i':diff<0?'o':'';
+ const msg=!diff?'✓ Coincide con la app':(diff>0?'Sobran ':'Faltan ')+money(Math.abs(diff),'GS');
+ cmp.innerHTML=`<div class="ln"><span>Saldo en app (${esc(accName(id))})</span><b>${money(bal,'GS')}</b></div><div class="ln"><span>Contado</span><b>${money(tot,'GS')}</b></div><hr><div class="ln"><span>Diferencia</span><b class="${tot?cls:''}">${tot?(diff>0?'+':'')+money(diff,'GS'):'—'}</b></div><div class="note">${!tot?'Escribe cuántos billetes y monedas tienes para ver la diferencia.':!diff?'✓ Lo que contaste coincide con la app.':diff>0?'Tienes más efectivo del que registra la app.':'Tienes menos efectivo del que registra la app.'}</div>`;
+ foot.textContent=tot?msg:'Saldo en app: '+money(bal,'GS');foot.className='kdiff '+(tot?cls||'i':'');
+}
+function fillCalc(){for(const d of DENOMS)kInp(d).value=K.n[d]||''}
+function openCalc(){fillCalc();drawCalc();showSheet('kSheet');$('kBody').scrollTop=0;fitCalc()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-calc]'))openCalc()});
+$('kSheet').addEventListener('input',e=>{
+ const d=e.target.closest('.krow')?.dataset.d;if(!d)return;
+ const v=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,4);
+ if(v!==e.target.value)e.target.value=v;
+ K.n[d]=qty(v);saveCalc();drawCalc();
+});
+// Los botones no le quitan el foco al campo: el teclado no se cierra ni salta.
+$('kSheet').addEventListener('mousedown',e=>{if(e.target.closest('.kstep button,#kNext'))e.preventDefault()});
+$('kSheet').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const d=b.closest('.krow').dataset.d;K.n[d]=qty(K.n[d]+Number(b.dataset.k));kInp(d).value=K.n[d]||'';saveCalc();drawCalc()}
+ if(b.dataset.a){K.acc=b.dataset.a;saveCalc();drawCalc()}
+});
+$('kClear').addEventListener('click',()=>{
+ document.activeElement?.blur?.();
+ if(!sumOf(DENOMS))return toast('El conteo ya está en cero.');
+ const prev={...K.n};
+ for(const d of DENOMS)K.n[d]=0;
+ saveCalc();fillCalc();drawCalc();$('kBody').scrollTop=0;
+ toast('Conteo en cero.',()=>{K.n=prev;saveCalc();fillCalc();drawCalc()});
+});
+// El teclado numérico del iPhone no trae botón azul: este botón, justo encima del teclado, hace lo mismo.
+$('kNext').addEventListener('click',()=>{const i=kInputs.indexOf(document.activeElement),n=i<0?null:kInputs[i+1];if(n)n.focus();else document.activeElement?.blur?.()});
+$('kSheet').addEventListener('focusin',e=>{
+ const i=kInputs.indexOf(e.target);$('kNext').hidden=i<0;if(i<0)return;
+ $('kNext').textContent=i<kInputs.length-1?'Siguiente':'Listo';
+ e.target.select();fitCalc();
+});
+$('kSheet').addEventListener('focusout',e=>{if(!kInputs.includes(e.relatedTarget))$('kNext').hidden=true});
+// Con el teclado abierto, la hoja ocupa solo la parte visible: el total queda siempre a la vista.
+function fitCalc(){
+ const s=$('kSheet'),vv=window.visualViewport;if(s.hidden||!vv)return;
+ const kb=vv.scale<1.05&&window.innerHeight-vv.height>120;
+ s.classList.toggle('kb',kb);
+ s.style.paddingTop=kb?vv.offsetTop+'px':'';s.style.paddingBottom=kb?Math.max(0,window.innerHeight-vv.offsetTop-vv.height)+'px':'';
+ if(kInputs.includes(document.activeElement))document.activeElement.closest('.krow').scrollIntoView({block:'nearest'});
+}
+window.visualViewport?.addEventListener('resize',fitCalc);
+window.visualViewport?.addEventListener('scroll',fitCalc);
 
 /* ---------- copias de seguridad ---------- */
 async function giveFile(name,text,type){
