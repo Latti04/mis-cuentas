@@ -178,8 +178,8 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 .amtbox label{font-size:14px;color:var(--mute)}
 .amtin{display:flex;align-items:baseline;justify-content:center;gap:8px}
 .amtin span{font-size:24px;color:var(--mute);font-weight:600}
-#mAmt{flex:0 1 250px;width:250px;border:0;border-bottom:2px solid var(--hair);background:none;font-size:42px;font-weight:700;text-align:center;padding:4px;font-variant-numeric:tabular-nums;border-radius:0}
-#mAmt:focus{outline:0;border-color:var(--acc)}
+#mAmt,#svAmt{flex:0 1 250px;width:250px;border:0;border-bottom:2px solid var(--hair);background:none;font-size:42px;font-weight:700;text-align:center;padding:4px;font-variant-numeric:tabular-nums;border-radius:0}
+#mAmt:focus,#svAmt:focus{outline:0;border-color:var(--acc)}
 .fl{font-size:14px;font-weight:600;color:var(--mute);margin:16px 4px 8px}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .cg button{border-radius:18px;padding:10px 4px;min-height:74px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.2;text-align:center;box-shadow:var(--shine)}
@@ -264,6 +264,13 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 .kdiff{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .kdiff.i,.cinfo .ln b.i{color:var(--in)}.kdiff.o,.cinfo .ln b.o{color:var(--out)}
 #kSheet.kb .sf{padding-bottom:10px}
+/* 3.3: caja de ahorro */
+.svform{display:grid;gap:12px}
+.svform .amtbox{margin:0}
+.svform .fl{display:block;margin:0 4px 6px}
+.svform .err:empty{display:none}
+#svList .rt b{white-space:normal;overflow-wrap:anywhere}
+#svList .row.on{background:var(--soft)}
 /* aviso de confirmación propio (nunca confirm ni alert) */
 .modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.38);animation:fade .18s ease}
 .mbox{width:100%;max-width:380px;border-radius:26px;padding:20px 18px 14px;background:var(--glass-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--stroke);box-shadow:0 20px 50px rgba(0,0,0,.35),var(--shine);text-align:center}
@@ -320,6 +327,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
    <button class="i" data-new="in"><b>+</b>Ingreso</button>
    <button class="t" data-new="tr">⇄ Pasar dinero</button>
    <button class="t" id="payBtn" hidden>💳 Pagar tarjeta</button>
+   <button class="t w" data-savings="1">🐷 Caja de ahorro</button>
    <button class="t w" data-calc="1">🧮 Calculadora de efectivo</button>
   </div>
   <div class="h2row"><h2>Tus cuentas</h2><div class="acts"><button class="link" id="homeEdit">Editar</button><button class="link" data-addacc="1">+ Agregar</button></div></div>
@@ -373,7 +381,10 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  <button class="btn" data-addacc="1" style="margin-top:12px">+ Agregar cuenta</button>
 
  <h2>Herramientas</h2>
- <button class="btn sec" data-calc="1">🧮 Calculadora de efectivo</button>
+ <div class="stack">
+  <button class="btn sec" data-savings="1">🐷 Caja de ahorro</button>
+  <button class="btn sec" data-calc="1">🧮 Calculadora de efectivo</button>
+ </div>
 
  <h2>Moneda y tasa de cambio</h2>
  <div class="card stack">
@@ -511,6 +522,35 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
  </div></div></div>
 </div>
 
+<!-- Hoja: caja de ahorro -->
+<div class="sheet" id="svSheet" hidden role="dialog" aria-modal="true" aria-labelledby="svTitle">
+ <div class="sh"><button class="cx" id="svClose">Cerrar</button><b id="svTitle">Caja de ahorro</b><span style="min-width:84px"></span></div>
+ <div class="sb" id="svBody">
+  <div class="card svform">
+   <div class="amtbox">
+    <label for="svAmt" id="svAmtL">¿Cuánto guardaste?</label>
+    <div class="amtin"><input id="svAmt" class="money" data-cur="GS" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="15" enterkeyhint="done"><span>Gs</span></div>
+   </div>
+   <div>
+    <label class="fl" for="svNote">Nota (opcional)</label>
+    <input class="inp" id="svNote" placeholder="Ej.: Ahorro de la semana" autocomplete="off" maxlength="80" enterkeyhint="done">
+   </div>
+   <div>
+    <div class="fl">¿Cuándo?</div>
+    <div class="wrapchips" id="svDays"><button class="chip" data-d="0">Hoy</button><button class="chip" data-d="1">Ayer</button><button class="chip" data-d="x">Otra fecha</button></div>
+    <input class="inp" type="date" id="svDate" aria-label="Fecha del aporte" style="margin-top:8px" hidden>
+   </div>
+   <div class="err" id="svErr" role="alert"></div>
+   <button class="btn" id="svSave">Guardar</button>
+   <div class="mact" id="svEditActs" hidden><button class="btn sec" id="svCancel">Cancelar</button><button class="btn dan" id="svDel">Eliminar</button></div>
+  </div>
+  <div class="kh"><b>Historial</b></div>
+  <p class="note" id="svInfo" style="margin:-4px 6px 10px"></p>
+  <div class="list" id="svList"></div>
+  <p class="note" style="margin:12px 4px 0">Es solo un registro de lo que guardas: no cambia tus cuentas, tus saldos ni tus movimientos.</p>
+ </div>
+</div>
+
 <!-- Confirmación propia -->
 <div class="modal" id="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgX">
  <div class="mbox"><b id="dlgT"></b><p id="dlgX"></p><div class="mact"><button class="btn sec" id="dlgNo">Cancelar</button><button class="btn red" id="dlgOk">Borrar</button></div></div>
@@ -520,7 +560,7 @@ nav button.on{color:var(--acc);background:var(--soft);font-weight:600}
 
 <script>
 {
-const VERSION='3.2';
+const VERSION='3.3';
 const SCHEMA=4;
 const DEF_RATE=6000; // Gs por 1 US$ (solo referencia; se cambia en Configuración)
 const $=i=>document.getElementById(i);
@@ -756,7 +796,7 @@ function accRow(id,a,bal,edit){
 /* ---------- aviso de copia de seguridad ---------- */
 function backupAge(){const p=D.prefs;return Math.floor((Date.now()-(fin(p.lastBackup)||fin(p.bkBase)||Date.now()))/DAY)}
 function drawBackup(){
- const p=D.prefs,days=backupAge(),hasData=Object.keys(D.movs).length>0;
+ const p=D.prefs,days=backupAge(),hasData=Object.keys(D.movs).length>0||savingsLogs.length>0;
  const show=hasData&&days>=7&&!(fin(p.bkSnooze)>Date.now());
  $('bkHint').hidden=!show;
  if(show){
@@ -977,7 +1017,7 @@ let openSheet=null;
 function showSheet(id){if(openSheet)$(openSheet).hidden=true;else history.pushState({sheet:id},'');openSheet=id;$(id).hidden=false;document.body.style.overflow='hidden'}
 function hideSheet(fromPop){if(!openSheet)return;$(openSheet).hidden=true;openSheet=null;document.body.style.overflow='';if(!fromPop)history.back()}
 addEventListener('popstate',()=>{closeAsk(false);hideSheet(true)});
-for(const x of ['mClose','aClose','cClose','kClose'])$(x).addEventListener('click',()=>hideSheet());
+for(const x of ['mClose','aClose','cClose','kClose','svClose'])$(x).addEventListener('click',()=>hideSheet());
 
 /* ---------- confirmación propia (en vez de confirm/alert) ---------- */
 let askDone=null,askFocus=null;
@@ -1331,6 +1371,91 @@ function fitCalc(){
 window.visualViewport?.addEventListener('resize',fitCalc);
 window.visualViewport?.addEventListener('scroll',fitCalc);
 
+/* ---------- caja de ahorro ----------
+ Registro aparte, en su propia clave: nunca escribe en D, así que no toca cuentas, saldos ni movimientos.
+ Sí entra en la copia de seguridad, como "savingsLogs". Cada aporte: {id, date, amount (Gs enteros), note, created}. */
+const SAV_KEY='miscuentas.ahorros.v1';
+function cleanSavings(list){
+ const seen=new Set(),out=[];
+ for(const x of arr(list)){
+  const amount=Math.round(fin(x?.amount));
+  if(!(amount>0)||!DATE.test(String(x.date??'')))continue;
+  let id=String(x.id??'');if(!id||seen.has(id))id=newId();seen.add(id);
+  out.push({id,date:x.date,amount,note:String(x.note??'').trim(),created:fin(x.created)});
+ }
+ return out;
+}
+let savingsLogs=[];
+try{
+ const raw=localStorage.getItem(SAV_KEY);
+ if(raw){
+  try{const l=JSON.parse(raw);if(!Array.isArray(l))throw 0;savingsLogs=cleanSavings(l)}
+  catch(e){try{localStorage.setItem(SAV_KEY+'.danado-'+Date.now(),raw)}catch(x){}}
+ }
+}catch(e){}
+// Si el celular no deja guardar, queda la lista anterior y se avisa.
+function setSavings(list){
+ try{localStorage.setItem(SAV_KEY,JSON.stringify(list))}
+ catch(e){toast('No se pudo guardar en el celular. ¿Tiene espacio libre?');return false}
+ savingsLogs=list;return true;
+}
+const SV={edit:null,date:''}; // date vacío = hoy
+function svForm(x){
+ SV.edit=x?.id??null;SV.date=x?.date??'';
+ $('svAmt').value=x?inputVal(x.amount,'GS'):'';$('svNote').value=x?.note??'';$('svErr').textContent='';
+ drawSavings();
+}
+function drawSvDate(){
+ const d=SV.date||today(),k=d===today()?'0':d===dayAgo(1)?'1':'x';
+ for(const c of $('svDays').children)c.classList.toggle('on',c.dataset.d===k);
+ $('svDate').hidden=k!=='x';$('svDate').max=today();$('svDate').value=d;
+}
+function drawSavings(){
+ drawSvDate();
+ const ed=!!SV.edit;
+ $('svAmtL').textContent=ed?'Editar aporte':'¿Cuánto guardaste?';
+ $('svSave').textContent=ed?'Guardar cambios':'Guardar';$('svEditActs').hidden=!ed;
+ const list=[...savingsLogs].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+ // Solo cuándo y cuántas veces; a propósito no se muestra ningún total acumulado.
+ const noon=d=>new Date(d+'T12:00:00').getTime();
+ const days=list.length?Math.max(0,Math.round((noon(today())-noon(list[0].date))/DAY)):0;
+ const n=list.filter(x=>x.date.startsWith(today().slice(0,7))).length;
+ $('svInfo').hidden=!list.length;
+ $('svInfo').textContent='Último aporte: '+(days===0?'hoy':days===1?'ayer':'hace '+days+' días')+' · Aportes este mes: '+n;
+ $('svList').innerHTML=list.map(x=>`<button class="row ${x.id===SV.edit?'on':''}" data-sv="${esc(x.id)}"><span class="ic">🐷</span><span class="rt"><b>${esc(x.note||'Ahorro')}</b><small>${esc(dayLabel(x.date))}</small></span><span class="amt">${money(x.amount,'GS')}<small>Editar</small></span></button>`).join('')||'<div class="empty">Todavía no anotaste ningún ahorro.</div>';
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-savings]')){svForm();showSheet('svSheet');$('svBody').scrollTop=0}});
+$('svDays').addEventListener('click',e=>{
+ const d=e.target.closest('button')?.dataset.d;if(!d)return;
+ $('svErr').textContent='';
+ if(d==='x'){$('svDate').hidden=false;try{$('svDate').showPicker()}catch(x){$('svDate').focus()}}
+ else{SV.date=d==='0'?'':dayAgo(+d);drawSvDate()}
+});
+$('svDate').addEventListener('change',e=>{if(DATE.test(e.target.value)){SV.date=e.target.value;$('svErr').textContent='';drawSvDate()}});
+$('svAmt').addEventListener('input',()=>{$('svErr').textContent=''});
+$('svSave').addEventListener('click',()=>{
+ const amount=parseAmt($('svAmt').value,'GS'),date=SV.date||today();
+ if(!amount)return $('svErr').textContent='Escribe cuánto guardaste.';
+ if(date>today())return $('svErr').textContent='La fecha no puede ser futura.';
+ const old=savingsLogs.find(x=>x.id===SV.edit);
+ const x={id:old?.id??newId(),date,amount,note:$('svNote').value.trim(),created:old?.created??Date.now()};
+ if(!setSavings(old?savingsLogs.map(y=>y.id===x.id?x:y):[...savingsLogs,x]))return;
+ document.activeElement?.blur?.();svForm();drawBackup();
+ toast(old?'Cambios guardados.':'Aporte de '+money(amount,'GS')+' anotado.');
+});
+$('svCancel').addEventListener('click',()=>svForm());
+$('svDel').addEventListener('click',async()=>{
+ const x=savingsLogs.find(y=>y.id===SV.edit);if(!x)return;
+ const ok=await ask({title:'¿Eliminar este aporte?',text:(x.note?x.note+', ':'')+money(x.amount,'GS')+' ('+dayLabel(x.date).toLowerCase()+').',ok:'Eliminar'});
+ if(!ok||!setSavings(savingsLogs.filter(y=>y.id!==x.id)))return;
+ svForm();drawBackup();
+ toast('Aporte eliminado.',()=>{if(setSavings([...savingsLogs.filter(y=>y.id!==x.id),x])){drawSavings();drawBackup()}});
+});
+$('svList').addEventListener('click',e=>{
+ const id=e.target.closest('button')?.dataset.sv,x=id&&savingsLogs.find(y=>y.id===id);
+ if(x){svForm(x);$('svBody').scrollTo({top:0,behavior:'smooth'})}
+});
+
 /* ---------- copias de seguridad ---------- */
 async function giveFile(name,text,type){
  const f=new File([text],name,{type});
@@ -1338,7 +1463,7 @@ async function giveFile(name,text,type){
  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true;
 }
 async function doBackup(){
- const ok=await giveFile('mis-cuentas-copia-'+today()+'.json',JSON.stringify({app:'miscuentas',version:SCHEMA,appVersion:VERSION,fecha:new Date().toISOString(),...D}),'application/json');
+ const ok=await giveFile('mis-cuentas-copia-'+today()+'.json',JSON.stringify({app:'miscuentas',version:SCHEMA,appVersion:VERSION,fecha:new Date().toISOString(),...D,savingsLogs}),'application/json');
  if(ok){D.prefs.lastBackup=Date.now();delete D.prefs.bkSnooze;save();render();toast('Copia lista. Guárdala en un lugar seguro.')}
 }
 $('backup').addEventListener('click',doBackup);$('bkNow').addEventListener('click',doBackup);
@@ -1350,11 +1475,14 @@ $('file').addEventListener('change',async e=>{
  try{d=JSON.parse(await f.text());if(d?.app!=='miscuentas'||!d.accounts||typeof d.accounts!=='object')throw 0}
  catch(x){return toast('Ese archivo no es una copia de Mis cuentas.')}
  const na=Object.keys(obj(d.accounts)).length,nm=Object.keys(obj(d.movs)).length;
- const ok=await ask({title:'¿Recuperar esta copia?',text:`Tiene ${na} cuenta${na===1?'':'s'} y ${nm} movimiento${nm===1?'':'s'}. Reemplaza lo que hay ahora en este celular.`,ok:'Recuperar',danger:false});
+ // Las copias anteriores a la 3.3 no traen ahorros: en ese caso se dejan los que ya hay en el celular.
+ const sav=Array.isArray(d.savingsLogs)?cleanSavings(d.savingsLogs):null,ns=sav?.length??0;
+ const ok=await ask({title:'¿Recuperar esta copia?',text:`Tiene ${na} cuenta${na===1?'':'s'}${sav?',':' y'} ${nm} movimiento${nm===1?'':'s'}${sav?` y ${ns} aporte${ns===1?'':'s'} de ahorro`:''}. Reemplaza lo que hay ahora en este celular.${!sav&&savingsLogs.length?' Tus aportes de ahorro no cambian, porque esta copia no los incluye.':''}`,ok:'Recuperar',danger:false});
  if(!ok)return;
- const prev=D;
+ const prev=D,prevSav=savingsLogs;
+ if(sav&&!setSavings(sav))return;
  D=clean(d);D.prefs.lastBackup=Date.now();migrate();save();render();
- toast(`Copia recuperada: ${Object.keys(D.accounts).length} cuentas y ${Object.keys(D.movs).length} movimientos.`,()=>{D=prev;save();render()});
+ toast(`Copia recuperada: ${Object.keys(D.accounts).length} cuentas${sav?',':' y'} ${Object.keys(D.movs).length} movimientos${sav?` y ${ns} aportes de ahorro`:''}.`,()=>{D=prev;if(sav)setSavings(prevSav);save();render()});
 });
 $('csv').addEventListener('click',()=>{
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
